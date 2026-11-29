@@ -30,13 +30,15 @@
       from_name: 'موقع مركز ارتقاء',
       'الاسم': g('name'),
       'رقم الواتساب': g('whatsapp'),
+      'البريد الإلكتروني': g('email') || 'لم يكتب بريدًا',
       'الدولة': g('country'),
       'البرنامج': g('program'),
       'الوقت المناسب': g('time'),
       'ملاحظات': g('notes')
     };
+    if (g('email')) { data.email = g('email'); }
     var fail = function () {
-      var text = 'السلام عليكم، أريد التسجيل في مركز ارتقاء.\nالاسم: ' + data['الاسم'] + '\nرقم الواتساب: ' + data['رقم الواتساب'] + '\nالدولة: ' + data['الدولة'] + '\nالبرنامج: ' + data['البرنامج'] + '\nالوقت المناسب: ' + data['الوقت المناسب'];
+      var text = 'السلام عليكم، أريد التسجيل في مركز ارتقاء.\nالاسم: ' + data['الاسم'] + '\nرقم الواتساب: ' + data['رقم الواتساب'] + (g('email') ? '\nالبريد: ' + g('email') : '') + '\nالدولة: ' + data['الدولة'] + '\nالبرنامج: ' + data['البرنامج'] + '\nالوقت المناسب: ' + data['الوقت المناسب'];
       var url = 'https://wa.me/201107084818?text=' + encodeURIComponent(text);
       msg.className = 'form-msg err';
       msg.innerHTML = '<strong>تعذّر الإرسال الآن.</strong> اضغط الزر لإرسال بياناتك على واتساب.<br><a class="btn btn-gold" href="' + url + '" target="_blank" rel="noopener">إرسال على واتساب</a>';
