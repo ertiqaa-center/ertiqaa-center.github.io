@@ -20,22 +20,43 @@
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!f.checkValidity()) { f.reportValidity(); return; }
+    var hp = f.elements['bot-field'];
+    if (hp && hp.value) { return; }
     if (btn) { btn.disabled = true; btn.textContent = 'جارٍ الإرسال...'; }
     var g = function (n) { var el = f.elements[n]; return el ? (el.value || '').trim() : ''; };
-    var text = 'السلام عليكم، أريد التسجيل في مركز ارتقاء للدراسات القرآنية والعربية.\n' +
-      'الاسم: ' + g('name') + '\n' +
-      'رقم الواتساب: ' + g('whatsapp') + '\n' +
-      'الدولة: ' + g('country') + '\n' +
-      'البرنامج: ' + g('program') + '\n' +
-      'الوقت المناسب: ' + g('time') + '\n' +
-      (g('notes') ? 'ملاحظات: ' + g('notes') + '\n' : '');
-    var url = 'https://wa.me/201107084818?text=' + encodeURIComponent(text);
-    f.hidden = true;
-    msg.className = 'form-msg ok';
-    msg.innerHTML = '<strong>جاهز! اضغط الزر لإرسال بياناتك على واتساب.</strong><br><a class="btn btn-gold" href="' + url + '" target="_blank" rel="noopener">إرسال على واتساب</a>';
-    msg.hidden = false;
-    try { window.open(url, '_blank', 'noopener'); } catch (err) {}
-    if (btn) { btn.disabled = false; btn.textContent = label; }
+    var data = {
+      access_key: '648847bc-a5b4-407a-876a-f122e14d949d',
+      subject: 'تسجيل جديد من الموقع: ' + g('name'),
+      from_name: 'موقع مركز ارتقاء',
+      'الاسم': g('name'),
+      'رقم الواتساب': g('whatsapp'),
+      'الدولة': g('country'),
+      'البرنامج': g('program'),
+      'الوقت المناسب': g('time'),
+      'ملاحظات': g('notes')
+    };
+    var fail = function () {
+      var text = 'السلام عليكم، أريد التسجيل في مركز ارتقاء.\nالاسم: ' + data['الاسم'] + '\nرقم الواتساب: ' + data['رقم الواتساب'] + '\nالدولة: ' + data['الدولة'] + '\nالبرنامج: ' + data['البرنامج'] + '\nالوقت المناسب: ' + data['الوقت المناسب'];
+      var url = 'https://wa.me/201107084818?text=' + encodeURIComponent(text);
+      msg.className = 'form-msg err';
+      msg.innerHTML = '<strong>تعذّر الإرسال الآن.</strong> اضغط الزر لإرسال بياناتك على واتساب.<br><a class="btn btn-gold" href="' + url + '" target="_blank" rel="noopener">إرسال على واتساب</a>';
+      msg.hidden = false;
+      if (btn) { btn.disabled = false; btn.textContent = label; }
+    };
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.success) {
+        f.hidden = true;
+        msg.className = 'form-msg ok';
+        msg.innerHTML = '<strong>تم إرسال بياناتك بنجاح.</strong> سنتواصل معك قريبًا بإذن الله على الواتساب الذي كتبته.';
+        msg.hidden = false;
+        try { f.reset(); } catch (err) {}
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+      } else { fail(); }
+    }).catch(fail);
   });
 })();
 
