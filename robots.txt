@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ertiqaa-center.pages.dev/sitemap.xml
+Sitemap: https://ertiqaa-center-site.pages.dev/sitemap.xml
