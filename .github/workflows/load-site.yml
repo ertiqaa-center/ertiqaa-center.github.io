@@ -1,0 +1,26 @@
+name: load-site
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/load-site.yml'
+permissions:
+  contents: write
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack site
+        run: |
+          curl -fsSL "https://drive.usercontent.google.com/download?id=1QM4jdP6U53hi2pL3wY_34_w61Xtx94st&export=download&confirm=t" -o site.zip
+          unzip -o -q site.zip
+          rm site.zip
+          touch .nojekyll
+      - name: Commit
+        run: |
+          git config user.name "ertiqaa-center"
+          git config user.email "erttqaacenter@gmail.com"
+          git add -A
+          git commit -m "Add site files"
+          git push
