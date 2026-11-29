@@ -29,16 +29,15 @@
       subject: 'تسجيل جديد من الموقع: ' + g('name'),
       from_name: 'موقع مركز ارتقاء',
       'الاسم': g('name'),
-      'رقم الواتساب': g('whatsapp'),
-      'البريد الإلكتروني': g('email') || 'لم يكتب بريدًا',
+      'رقم الواتساب': g('whatsapp') || 'لم يكتب رقمًا',
       'الدولة': g('country'),
       'البرنامج': g('program'),
       'الوقت المناسب': g('time'),
       'ملاحظات': g('notes')
     };
-    if (g('email')) { data.email = g('email'); }
+    data.email = g('email');
     var fail = function () {
-      var text = 'السلام عليكم، أريد التسجيل في مركز ارتقاء.\nالاسم: ' + data['الاسم'] + '\nرقم الواتساب: ' + data['رقم الواتساب'] + (g('email') ? '\nالبريد: ' + g('email') : '') + '\nالدولة: ' + data['الدولة'] + '\nالبرنامج: ' + data['البرنامج'] + '\nالوقت المناسب: ' + data['الوقت المناسب'];
+      var text = 'السلام عليكم، أريد التسجيل في مركز ارتقاء.\nالاسم: ' + data['الاسم'] + '\nرقم الواتساب: ' + data['رقم الواتساب'] + '\nالبريد: ' + g('email') + '\nالدولة: ' + data['الدولة'] + '\nالبرنامج: ' + data['البرنامج'] + '\nالوقت المناسب: ' + data['الوقت المناسب'];
       var url = 'https://wa.me/201107084818?text=' + encodeURIComponent(text);
       msg.className = 'form-msg err';
       msg.innerHTML = '<strong>تعذّر الإرسال الآن.</strong> اضغط الزر لإرسال بياناتك على واتساب.<br><a class="btn btn-gold" href="' + url + '" target="_blank" rel="noopener">إرسال على واتساب</a>';
@@ -53,7 +52,7 @@
       if (j && j.success) {
         f.hidden = true;
         msg.className = 'form-msg ok';
-        msg.innerHTML = '<strong>تم إرسال بياناتك بنجاح.</strong> سنتواصل معك قريبًا بإذن الله على الواتساب الذي كتبته.';
+        msg.innerHTML = '<strong>تم إرسال بياناتك بنجاح.</strong> سنتواصل معك قريبًا بإذن الله عبر البريد الإلكتروني الذي كتبته.';
         msg.hidden = false;
         try { f.reset(); } catch (err) {}
         if (btn) { btn.disabled = false; btn.textContent = label; }

@@ -124,14 +124,14 @@
 <section id="register" class="sec register"><div class="wrap">
  <p class="kicker">التسجيل</p><h2>سجّل بياناتك للاشتراك</h2>
  <span class="rule" aria-hidden="true"></span>
- <p class="body">اكتب بياناتك هنا، ونتواصل معك على واتساب لتحديد الموعد المناسب وبدء الحصة الأولى المجانية.</p>
+ <p class="body">اكتب بياناتك هنا، ونتواصل معك عبر البريد الإلكتروني أو واتساب لتحديد الموعد المناسب وبدء الحصة الأولى المجانية.</p>
  <form class="reg" id="reg-form" name="registration" method="POST" action="/thanks.html">
   <input type="hidden" name="form-name" value="registration">
   <p class="hp" hidden><label>لا تملأ هذا الحقل <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
   <div class="reg-grid">
    <div class="f"><label for="r-name">الاسم الكامل <span class="req" aria-hidden="true">*</span></label><input id="r-name" name="name" type="text" required autocomplete="name" placeholder="مثال: محمد أحمد"></div>
-   <div class="f"><label for="r-wa">رقم الواتساب (مع كود الدولة) <span class="req" aria-hidden="true">*</span></label><input id="r-wa" name="whatsapp" type="tel" required autocomplete="tel" inputmode="tel" dir="ltr" placeholder="+49 170 1234567"></div>
-   <div class="f"><label for="r-email">البريد الإلكتروني (اختياري)</label><input id="r-email" name="email" type="email" autocomplete="email" inputmode="email" dir="ltr" placeholder="name@example.com"></div>
+   <div class="f"><label for="r-wa">رقم الواتساب (اختياري، مع كود الدولة)</label><input id="r-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="+49 170 1234567"></div>
+   <div class="f"><label for="r-email">البريد الإلكتروني <span class="req" aria-hidden="true">*</span></label><input id="r-email" name="email" type="email" required autocomplete="email" inputmode="email" dir="ltr" placeholder="name@example.com"></div>
    <div class="f"><label for="r-country">الدولة <span class="req" aria-hidden="true">*</span></label><input id="r-country" name="country" type="text" required autocomplete="country-name" placeholder="مثال: ألمانيا"></div>
    <div class="f"><label for="r-program">البرنامج <span class="req" aria-hidden="true">*</span></label><select id="r-program" name="program" required><option value="" selected disabled>اختر البرنامج</option><option value="تحفيظ">تحفيظ</option><option value="تجويد">تجويد</option><option value="إجازة">إجازة</option><option value="مراجعة وتثبيت">مراجعة وتثبيت</option><option value="اللغة العربية">اللغة العربية</option><option value="العلوم الشرعية">العلوم الشرعية</option></select></div>
    <div class="f full"><label for="r-time">الوقت المناسب <span class="req" aria-hidden="true">*</span></label><select id="r-time" name="time" required><option value="" selected disabled>اختر الوقت</option><option value="صباحًا">صباحًا</option><option value="مساءً">مساءً</option><option value="لا يهم">لا يهم</option></select></div>
