@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ertiqaa-center.github.io/sitemap.xml
