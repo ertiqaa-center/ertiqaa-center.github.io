@@ -1,6 +1,5 @@
-hero-recite.jpg: "Father and Son Reading Koran" by Timur Weber, Pexels.
-https://www.pexels.com/photo/father-and-son-reading-koran-9127605/
-Pexels License: free to use, no attribution required. https://www.pexels.com/license/
-Fallback illustration: hero-recite.svg (original).
-
-online-lesson.svg and online-lesson-b.svg: original illustrations made for the center (no third-party material).
+All photos below are from Pexels (Pexels License: free to use, no attribution required, https://www.pexels.com/license/). They are stock photos, not the center's own people.
+hero-quran.jpg: https://www.pexels.com/photo/child-reading-quran-in-a-mosque-environment-39701502/
+online-father-son.jpg: https://www.pexels.com/photo/muslim-father-and-son-using-computer-at-home-9127666/ (Timur Weber)
+learn-laptop.jpg: https://www.pexels.com/photo/young-child-engaged-with-laptop-learning-29545227/
+Kept as unused files: hero-recite.jpg (https://www.pexels.com/photo/father-and-son-reading-koran-9127605/, Timur Weber), hero-recite.svg, online-lesson.svg, online-lesson-b.svg (original illustrations made for the center).
