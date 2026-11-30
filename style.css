@@ -305,3 +305,15 @@ html[lang="en"] .links,html[lang="en"] .btn,html[lang="en"] .f label{letter-spac
 @media(min-width:768px){.tgrid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1024px){.tgrid{grid-template-columns:repeat(4,1fr)!important}}
 @media(min-width:1024px){.tgrid{grid-template-columns:repeat(3,1fr)!important}}
+
+.flinks{margin-top:8px;font-size:14px;color:#c9d6e6}
+.flinks a{color:#e8c36f;text-decoration:none}
+
+.sitertools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.sitertools a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid rgba(212,164,71,.6);background:#fff;color:#123a6b;font-weight:700;text-decoration:none}
+.sitertools a:hover{background:#fff8e8;border-color:#d4a447}
+@media(min-width:768px) and (max-width:1320px){html[lang="en"] .brand span{display:none}html[lang="en"] .links a{padding:8px 8px;font-size:15px}html[lang="en"] .links{margin-inline-end:6px}}
+.links a{white-space:nowrap}
+@media(min-width:768px) and (max-width:1320px){.links a{padding:8px 7px;font-size:15px}.links{margin-inline-end:6px;gap:2px}}
+@media(min-width:768px) and (max-width:1100px){.brand span{display:none}.links a{padding:8px 5px;font-size:14px}.nav-in .btn{padding-inline:12px}}
+.sitertools{max-width:1040px;margin:20px auto 0;padding:0 20px;box-sizing:border-box}

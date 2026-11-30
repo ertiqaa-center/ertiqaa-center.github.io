@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-title-ar="الأنشطة — مركز ارتقاء" data-title-en="Activities — Ertiqaa Center" data-desc-ar="أنشطة تفاعلية على الموقع: لعبة الحروف، والحرف الناقص، واختبار قصير في معلومات عن القرآن." data-desc-en="Activities — Ertiqaa Center">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأنشطة — مركز ارتقاء</title>
+<meta name="description" content="أنشطة تفاعلية على الموقع: لعبة الحروف، والحرف الناقص، واختبار قصير في معلومات عن القرآن.">
+<link rel="canonical" href="https://ertiqaa-center-site.pages.dev/activities.html">
+<meta name="theme-color" content="#123a6b">
+<link rel="icon" href="assets/mark.jpg">
+<link rel="stylesheet" href="style.css">
+<style>.flinks{margin-top:8px;font-size:14px;color:#c9d6e6}
+.flinks a{color:#e8c36f;text-decoration:none}
+.act{background:#fff;border:1px solid #e1e8f1;border-radius:18px;padding:20px;box-shadow:0 4px 16px rgba(18,58,107,.07);margin-top:16px}
+.act h3{color:#123a6b;font-size:21px}
+.act .act-p{color:#51627a;font-size:16px;margin:4px 0 14px}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:0 auto}
+.mcard{aspect-ratio:1;border:1px solid #dfe6ef;border-radius:14px;background:linear-gradient(150deg,#123a6b,#1b4f8c);color:#fff;font-family:Tajawal,sans-serif;font-size:26px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:64px}
+.mcard span{opacity:0;transition:opacity .15s}
+.mcard.open,.mcard.done{background:#fff8e8;border-color:#d4a447;color:#123a6b}
+.mcard.open span,.mcard.done span{opacity:1}
+.mcard.done{cursor:default;box-shadow:0 0 0 2px rgba(212,164,71,.45) inset}
+.act-msg{margin-top:12px;color:#123a6b;font-weight:700;font-size:16px;min-height:24px}
+.word{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 14px;direction:rtl}
+.word span{width:48px;height:56px;border-radius:10px;background:#f4f7fb;border:1px solid #dfe6ef;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#123a6b;font-family:Tajawal,sans-serif}
+.word span.blank{background:#fff;border:2px dashed #d4a447;color:#a97a15}
+.opts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.opt{min-width:64px;min-height:56px;border:1px solid #dfe6ef;border-radius:12px;background:#fff;color:#123a6b;font-family:Tajawal,sans-serif;font-size:24px;font-weight:700;cursor:pointer;padding:0 14px}
+.opt:hover{border-color:#d4a447;background:#fff8e8}
+.opt.ok{background:#e8f5ea;border-color:#4f8a4a;color:#1f5c26}
+.opt.no{background:#fdeaea;border-color:#c0504d;color:#8a2b2b}
+.quiz .qq{background:#f8fafd;border:1px solid #e6ecf4;border-radius:14px;padding:14px;margin-bottom:12px}
+.quiz .qq p{font-weight:700;color:#123a6b;margin-bottom:8px}
+.qn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#123a6b;color:#fff;font-size:14px;margin-inline-end:8px}
+.quiz label{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:16px;color:#1b2a3c}
+.quiz label:hover{background:#eef3fa}
+.quiz input{width:18px;height:18px;accent-color:#d4a447}
+.act-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+@media(max-width:420px){.mem{grid-template-columns:repeat(3,1fr)}.word span{width:42px;height:50px;font-size:22px}}
+</style>
+</head>
+<body>
+<header class="nav" id="top">
+ <div class="nav-in">
+  <a class="brand" href="/"><img src="assets/mark.jpg" width="150" height="149" alt="شعار مركز ارتقاء" decoding="async"><span>مركز ارتقاء</span></a>
+  <nav class="links" aria-label="التنقل"><a href="/">الرئيسية</a><a href="quran.html">المصحف</a><a href="library.html">المكتبة</a><a href="activities.html">الأنشطة</a><a href="/#teachers">المعلمون</a><a href="/#register">التسجيل</a></nav>
+  <a class="btn btn-gold btn-sm" href="https://wa.me/201107084818?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%A3%D8%B1%D9%8A%D8%AF+%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84+%D9%81%D9%8A+%D9%85%D8%B1%D9%83%D8%B2+%D8%A7%D8%B1%D8%AA%D9%82%D8%A7%D8%A1+%D9%84%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA+%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%D9%8A%D8%A9+%D9%88%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9.+%D8%A7%D8%B3%D9%85%D9%8A%3A+%0A%D9%88%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC+%D8%A7%D9%84%D8%B0%D9%8A+%D8%A3%D8%B1%D9%8A%D8%AF%D9%87%3A+" target="_blank" rel="noopener">انضم إلينا</a>
+  <button type="button" class="lang-btn" id="lang-toggle" lang="en" aria-label="Switch to English">English</button>
+  <button type="button" class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+ </div>
+ <nav class="menu" id="menu" aria-label="القائمة" hidden><a href="/">الرئيسية</a><a href="quran.html">المصحف</a><a href="library.html">المكتبة</a><a href="activities.html">الأنشطة</a><a href="/#teachers">المعلمون</a><a href="/#register">التسجيل</a></nav>
+</header>
+<main>
+<section class="sec"><div class="wrap">
+ <p class="kicker">الأنشطة</p><h2>أنشطة تفاعلية للأطفال والكبار</h2>
+ <span class="rule" aria-hidden="true"></span>
+ <p class="body">ثلاث ألعاب قصيرة تعمل على الموقع مباشرة، بلا تحميل وبلا تسجيل: لعبة الحروف، والحرف الناقص، واختبار قصير.</p>
+
+ <div class="act">
+  <h3>لعبة الحروف</h3>
+  <p class="act-p">اقلب البطاقات وواجه كل حرف بمثيله.</p>
+  <div class="mem" id="mem"></div>
+  <p class="act-msg" id="mem-msg" aria-live="polite"></p>
+  <div class="act-btns"><button type="button" class="btn btn-navy btn-sm" id="mem-new">لعبة جديدة</button></div>
+ </div>
+
+ <div class="act">
+  <h3>الحرف الناقص</h3>
+  <p class="act-p">اختر الحرف الناقص لتكتمل الكلمة.</p>
+  <div class="word" id="word"></div>
+  <div class="opts" id="opts"></div>
+  <p class="act-msg" id="w-msg" aria-live="polite"></p>
+ </div>
+
+ <div class="act">
+  <h3>اختبار قصير</h3>
+  <p class="act-p">ثمانية أسئلة في معلومات عن القرآن الكريم.</p>
+  <div class="quiz" id="quiz"></div>
+  <p class="act-msg" id="q-msg" aria-live="polite"></p>
+  <div class="act-btns"><button type="button" class="btn btn-gold btn-sm" id="q-check">أظهر النتيجة</button><button type="button" class="btn btn-navy btn-sm" id="q-new">أعد المحاولة</button></div>
+ </div>
+</div></section>
+
+</main>
+<footer class="footer"><div class="wrap"><img src="assets/mark.jpg" width="150" height="149" alt="" loading="lazy" decoding="async"><p>مركز ارتقاء للدراسات القرآنية والعربية</p><p dir="ltr" lang="en">Ertiqaa Center for Qur'anic Studies</p><p class="flinks"><a href="quran.html">المصحف</a> · <a href="library.html">المكتبة</a> · <a href="activities.html">الأنشطة</a> · <a href="/">الرئيسية</a></p></div></footer>
+<a class="float-wa" href="https://wa.me/201107084818?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%A3%D8%B1%D9%8A%D8%AF+%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84+%D9%81%D9%8A+%D9%85%D8%B1%D9%83%D8%B2+%D8%A7%D8%B1%D8%AA%D9%82%D8%A7%D8%A1+%D9%84%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA+%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%D9%8A%D8%A9+%D9%88%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9.+%D8%A7%D8%B3%D9%85%D9%8A%3A+%0A%D9%88%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC+%D8%A7%D9%84%D8%B0%D9%8A+%D8%A3%D8%B1%D9%8A%D8%AF%D9%87%3A+" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.7 1.9 6.6L3 29l7.1-2.1c1.8 1 3.8 1.5 5.9 1.5 7 0 12.7-5.6 12.7-12.5S23 3 16 3zm0 22.8c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.2 1.2 1.3-4-.3-.4a10 10 0 0 1-1.6-5.4C5.5 10 10.2 5.5 16 5.5S26.5 10 26.5 15.5 21.8 25.8 16 25.8z"/></svg></a>
+<script src="i18n.js"></script>
+<script src="script.js"></script>
+<script>(function () {
+  function L(a, e) { return (window.__lang === 'en') ? e : a; }
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  var letters = ['ب', 'ت', 'ث', 'ج', 'ح', 'خ'];
+  var mem = document.getElementById('mem'), memMsg = document.getElementById('mem-msg');
+  var first = null, lock = false, moves = 0, matched = 0;
+  function newMem() {
+    first = null; lock = false; moves = 0; matched = 0;
+    var deck = shuffle(letters.concat(letters));
+    mem.innerHTML = '';
+    for (var i = 0; i < deck.length; i++) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'mcard'; b.setAttribute('data-ch', deck[i]);
+      b.innerHTML = '<span>' + deck[i] + '</span>';
+      b.addEventListener('click', function () { flip(this); });
+      mem.appendChild(b);
+    }
+    memMsg.textContent = '';
+  }
+  function flip(b) {
+    if (lock || b.classList.contains('open') || b.classList.contains('done')) return;
+    b.classList.add('open');
+    if (!first) { first = b; return; }
+    moves++;
+    if (first.getAttribute('data-ch') === b.getAttribute('data-ch')) {
+      first.classList.add('done'); b.classList.add('done');
+      first.classList.remove('open'); b.classList.remove('open');
+      first = null; matched++;
+      if (matched === letters.length) memMsg.textContent = L('أحسنت! أكملت اللعبة في ' + ar(moves) + ' محاولة.', 'Well done! You finished in ' + moves + ' tries.');
+    } else {
+      lock = true; var a = first, c = b;
+      setTimeout(function () { a.classList.remove('open'); c.classList.remove('open'); lock = false; }, 750);
+      first = null;
+    }
+  }
+  document.getElementById('mem-new').addEventListener('click', newMem);
+  newMem();
+
+  var words = ['قرآن', 'كتاب', 'مسجد', 'علم', 'نور', 'صبر', 'قلم', 'باب', 'حفظ', 'تلاوة'];
+  var pool = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
+  var wordEl = document.getElementById('word'), optsEl = document.getElementById('opts'), wMsg = document.getElementById('w-msg');
+  function newWord() {
+    wMsg.textContent = '';
+    var w = words[Math.floor(Math.random() * words.length)];
+    var idx = Math.floor(Math.random() * w.length), correct = w[idx];
+    var opts = [correct];
+    while (opts.length < 3) { var c = pool[Math.floor(Math.random() * pool.length)]; if (opts.indexOf(c) < 0) opts.push(c); }
+    shuffle(opts);
+    wordEl.innerHTML = '';
+    for (var i = 0; i < w.length; i++) {
+      var s = document.createElement('span');
+      if (i === idx) { s.className = 'blank'; s.textContent = '▢'; } else { s.textContent = w[i]; }
+      wordEl.appendChild(s);
+    }
+    optsEl.innerHTML = '';
+    opts.forEach(function (ch) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = ch;
+      b.addEventListener('click', function () {
+        if (ch === correct) {
+          b.className = 'opt ok';
+          var blanks = wordEl.querySelectorAll('.blank');
+          if (blanks[0]) { blanks[0].textContent = correct; blanks[0].classList.remove('blank'); }
+          wMsg.textContent = L('أحسنت! الكلمة: ' + w, 'Correct! The word is ' + w);
+          setTimeout(newWord, 1100);
+        } else {
+          b.className = 'opt no';
+          wMsg.textContent = L('حاول مرة أخرى.', 'Try again.');
+        }
+      });
+      optsEl.appendChild(b);
+    });
+  }
+  newWord();
+
+  var Q = [
+    { q: 'كم عدد سور القرآن الكريم؟', qe: 'How many surahs are in the Qur\'an?', o: ['١١٤', '٣٠', '٦٠٤'], oe: ['114', '30', '604'], c: 0 },
+    { q: 'كم عدد أجزاء القرآن الكريم؟', qe: 'How many juz\' are in the Qur\'an?', o: ['٦٠', '٣٠', '١١٤'], oe: ['60', '30', '114'], c: 1 },
+    { q: 'ما أول سورة في المصحف؟', qe: 'Which is the first surah in the mushaf?', o: ['البقرة', 'الفاتحة', 'الناس'], oe: ['Al-Baqarah', 'Al-Fatihah', 'An-Nas'], c: 1 },
+    { q: 'ما أطول سورة في القرآن الكريم؟', qe: 'Which is the longest surah?', o: ['البقرة', 'آل عمران', 'الكهف'], oe: ['Al-Baqarah', 'Al-Imran', 'Al-Kahf'], c: 0 },
+    { q: 'ما السورة التي لا تبدأ بالبسملة؟', qe: 'Which surah does not start with the basmala?', o: ['الأنفال', 'التوبة', 'يونس'], oe: ['Al-Anfal', 'At-Tawbah', 'Yunus'], c: 1 },
+    { q: 'في أي شهر نزل القرآن الكريم؟', qe: 'In which month was the Qur\'an revealed?', o: ['شعبان', 'رجب', 'رمضان'], oe: ['Shaban', 'Rajab', 'Ramadan'], c: 2 },
+    { q: 'ما آخر سورة في المصحف؟', qe: 'Which is the last surah in the mushaf?', o: ['الإخلاص', 'الفلق', 'الناس'], oe: ['Al-Ikhlas', 'Al-Falaq', 'An-Nas'], c: 2 },
+    { q: 'كم عدد آيات سورة الفاتحة؟', qe: 'How many verses are in Al-Fatihah?', o: ['٧', '٥', '١٠'], oe: ['7', '5', '10'], c: 0 }
+  ];
+  var quizEl = document.getElementById('quiz'), qMsg = document.getElementById('q-msg');
+  function buildQuiz() {
+    qMsg.textContent = '';
+    quizEl.innerHTML = '';
+    for (var qi = 0; qi < Q.length; qi++) {
+      var d = document.createElement('div');
+      d.className = 'qq';
+      var h = '<p><span class="qn">' + ar(qi + 1) + '</span>' + L(Q[qi].q, Q[qi].qe) + '</p>';
+      for (var oi = 0; oi < Q[qi].o.length; oi++) {
+        h += '<label><input type="radio" name="q' + qi + '" value="' + oi + '"><span>' + L(Q[qi].o[oi], Q[qi].oe[oi]) + '</span></label>';
+      }
+      d.innerHTML = h;
+      quizEl.appendChild(d);
+    }
+  }
+  document.getElementById('q-check').addEventListener('click', function () {
+    var score = 0, unanswered = 0;
+    for (var qi = 0; qi < Q.length; qi++) {
+      var sel = quizEl.querySelector('input[name="q' + qi + '"]:checked');
+      if (!sel) unanswered++;
+      else if (+sel.value === Q[qi].c) score++;
+    }
+    qMsg.textContent = unanswered ? L('أجب عن كل الأسئلة أولًا.', 'Answer all the questions first.')
+      : L('نتيجتك: ' + ar(score) + ' من ' + ar(Q.length) + '.', 'Your score: ' + score + ' out of ' + Q.length + '.');
+  });
+  document.getElementById('q-new').addEventListener('click', buildQuiz);
+  buildQuiz();
+
+  var t = document.getElementById('lang-toggle');
+  if (t) t.addEventListener('click', function () {
+    setTimeout(function () { memMsg.textContent = ''; wMsg.textContent = ''; newWord(); buildQuiz(); }, 0);
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2dcb2c5b1be340f0b58f27f419ce8adc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
