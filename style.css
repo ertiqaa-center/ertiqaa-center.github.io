@@ -244,3 +244,4 @@ html[lang="en"] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial
 html[lang="en"] .links,html[lang="en"] .btn,html[lang="en"] .f label{letter-spacing:0}
 
 .hero-art{width:100%;max-width:440px;margin:6px auto 4px}.hero-art img{display:block;width:100%;height:auto;border-radius:26px;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.hero-art img{border:3px solid var(--gold);aspect-ratio:3/2;object-fit:cover}
