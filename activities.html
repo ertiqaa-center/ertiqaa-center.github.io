@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-title-ar="الأنشطة — مركز ارتقاء" data-title-en="Activities — Ertiqaa Center" data-desc-ar="أنشطة تفاعلية على الموقع: لعبة الحروف، والحرف الناقص، واختبار قصير في معلومات عن القرآن." data-desc-en="Activities — Ertiqaa Center">
+<html lang="ar" dir="rtl" data-title-ar="الأنشطة — مركز ارتقاء" data-title-en="Activities — Ertiqaa Center" data-desc-ar="أنشطة تفاعلية على الموقع: ألعاب حروف وكلمات، اختبار، ترتيب الأركان والسور، تدريب كتابة، وبطاقات أدعية." data-desc-en="Interactive activities: letter and word games, a quiz, ordering the pillars and surahs, writing practice, and dua cards." data-desc-en="Activities — Ertiqaa Center">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأنشطة — مركز ارتقاء</title>
-<meta name="description" content="أنشطة تفاعلية على الموقع: لعبة الحروف، والحرف الناقص، واختبار قصير في معلومات عن القرآن.">
+<meta name="description" content="أنشطة تفاعلية على الموقع: ألعاب حروف وكلمات، اختبار، ترتيب الأركان والسور، تدريب كتابة، وبطاقات أدعية.">
 <link rel="canonical" href="https://ertiqaa-center-site.pages.dev/activities.html">
 <meta name="theme-color" content="#123a6b">
 <link rel="icon" href="assets/mark.jpg">
@@ -37,6 +37,38 @@
 .quiz input{width:18px;height:18px;accent-color:#d4a447}
 .act-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 @media(max-width:420px){.mem{grid-template-columns:repeat(3,1fr)}.word span{width:42px;height:50px;font-size:22px}}
+
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:680px;margin:0 auto}
+.mcol{display:flex;flex-direction:column;gap:10px}
+.mbtn{border:1px solid #dfe6ef;border-radius:12px;background:#f4f7fb;color:#123a6b;font-family:Tajawal,sans-serif;font-size:17px;font-weight:700;cursor:pointer;padding:12px 10px;min-height:52px;line-height:1.4}
+.mbtn:hover{border-color:#d4a447;background:#fff8e8}
+.mbtn.pick{background:#fff3d6;border-color:#d4a447;box-shadow:0 0 0 2px rgba(212,164,71,.35)}
+.mbtn.done{background:#e8f5ea;border-color:#4f8a4a;color:#1f5c26;cursor:default}
+.mbtn.no{background:#fdeaea;border-color:#c0504d}
+.srch-wrap{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.srch{display:grid;grid-template-columns:repeat(10,32px);gap:2px;direction:ltr;touch-action:none;user-select:none;-webkit-user-select:none}
+.sc{width:32px;height:32px;border:1px solid #e3e9f2;border-radius:6px;background:#fff;color:#123a6b;font-family:Tajawal,sans-serif;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.sc.sel{background:#fff3d6;border-color:#d4a447}
+.sc.hit{background:#e8f5ea;border-color:#4f8a4a;color:#1f5c26;cursor:default}
+.ws-words{list-style:none;margin:0;padding:0;min-width:130px;text-align:start}
+.ws-words li{padding:6px 10px;border-radius:8px;background:#f4f7fb;border:1px solid #e3e9f2;margin-bottom:6px;font-weight:700;color:#123a6b;font-size:16px}
+.ws-words li.done{text-decoration:line-through;color:#1f5c26;background:#e8f5ea;border-color:#4f8a4a}
+.trace-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+#trace{border:2px dashed #d4a447;border-radius:14px;background:#fffdf7;touch-action:none;width:320px;height:320px;max-width:100%;cursor:crosshair}
+.trace-name{font-weight:700;color:#a97a15;font-size:17px;min-height:24px;margin:0}
+.order{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ocard{position:relative;border:1px solid #dfe6ef;border-radius:12px;background:#f4f7fb;color:#123a6b;font-family:Tajawal,sans-serif;font-size:17px;font-weight:700;cursor:pointer;padding:14px 16px;min-height:52px}
+.ocard:hover{border-color:#d4a447;background:#fff8e8}
+.ocard.picked{background:#fff8e8;border-color:#d4a447;cursor:default}
+.ocard.picked::after{content:attr(data-n);position:absolute;top:-9px;inset-inline-start:-9px;width:24px;height:24px;border-radius:50%;background:#d4a447;color:#123a6b;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ocard.no{background:#fdeaea;border-color:#c0504d}
+.dmem{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:760px;margin:0 auto}
+.dcard{border:1px solid #dfe6ef;border-radius:12px;background:linear-gradient(150deg,#123a6b,#1b4f8c);color:#fff;font-family:Tajawal,sans-serif;font-size:14px;font-weight:700;cursor:pointer;min-height:86px;padding:10px;line-height:1.7;display:flex;align-items:center;justify-content:center;text-align:center}
+.dcard span{opacity:0;transition:opacity .15s}
+.dcard.open,.dcard.done{background:#fff8e8;border-color:#d4a447;color:#123a6b}
+.dcard.open span,.dcard.done span{opacity:1}
+.dcard.done{cursor:default;box-shadow:0 0 0 2px rgba(212,164,71,.45) inset}
+@media(max-width:560px){.srch{grid-template-columns:repeat(10,28px)}.sc{width:28px;height:28px;font-size:15px}.dmem{grid-template-columns:repeat(2,1fr)}.dcard{font-size:13px;min-height:96px}}
 </style>
 </head>
 <body>
@@ -54,7 +86,7 @@
 <section class="sec"><div class="wrap">
  <p class="kicker">الأنشطة</p><h2>أنشطة تفاعلية للأطفال والكبار</h2>
  <span class="rule" aria-hidden="true"></span>
- <p class="body">ثلاث ألعاب قصيرة تعمل على الموقع مباشرة، بلا تحميل وبلا تسجيل: لعبة الحروف، والحرف الناقص، واختبار قصير.</p>
+ <p class="body">تسع ألعاب قصيرة تعمل على الموقع مباشرة، بلا تحميل وبلا تسجيل، تناسب الأطفال والكبار.</p>
 
  <div class="act">
   <h3>لعبة الحروف</h3>
@@ -78,6 +110,53 @@
   <div class="quiz" id="quiz"></div>
   <p class="act-msg" id="q-msg" aria-live="polite"></p>
   <div class="act-btns"><button type="button" class="btn btn-gold btn-sm" id="q-check">أظهر النتيجة</button><button type="button" class="btn btn-navy btn-sm" id="q-new">أعد المحاولة</button></div>
+ </div>
+
+ <div class="act">
+  <h3>البحث عن الكلمات</h3>
+  <p class="act-p">اسحب فوق الحروف بخط مستقيم لتجد الكلمات المخفية في الشبكة.</p>
+  <div class="srch-wrap"><div class="srch" id="srch"></div><ul class="ws-words" id="ws-words"></ul></div>
+  <p class="act-msg" id="ws-msg" aria-live="polite"></p>
+  <div class="act-btns"><button type="button" class="btn btn-navy btn-sm" id="ws-new">لعبة جديدة</button></div>
+ </div>
+
+ <div class="act">
+  <h3>الأنبياء عليهم السلام</h3>
+  <p class="act-p">وصِّل كل نبي بما اشتهر به: اختر بطاقة من كل عمود.</p>
+  <div class="match" id="match"></div>
+  <p class="act-msg" id="mt-msg" aria-live="polite"></p>
+  <div class="act-btns"><button type="button" class="btn btn-navy btn-sm" id="mt-new">لعبة جديدة</button></div>
+ </div>
+
+ <div class="act">
+  <h3>تدريب الكتابة</h3>
+  <p class="act-p">تتبّع الحرف بإصبعك أو بالفأرة فوق الخط الباهت.</p>
+  <div class="trace-wrap"><canvas id="trace" width="640" height="640"></canvas><p class="trace-name" id="trace-name"></p></div>
+  <div class="act-btns" style="justify-content:center"><button type="button" class="btn btn-gold btn-sm" id="tr-prev">الحرف السابق</button><button type="button" class="btn btn-navy btn-sm" id="tr-clear">امسح</button><button type="button" class="btn btn-gold btn-sm" id="tr-next">الحرف التالي</button></div>
+ </div>
+
+ <div class="act">
+  <h3>أركان الإسلام</h3>
+  <p class="act-p">اضغط على الأركان الخمسة بترتيبها الصحيح.</p>
+  <div class="order" id="pillars"></div>
+  <p class="act-msg" id="pl-msg" aria-live="polite"></p>
+  <div class="act-btns"><button type="button" class="btn btn-navy btn-sm" id="pl-new">أعد الترتيب</button></div>
+ </div>
+
+ <div class="act">
+  <h3>رتّب السور</h3>
+  <p class="act-p">اضغط على السور بترتيبها في المصحف.</p>
+  <div class="order" id="surahs"></div>
+  <p class="act-msg" id="sr-msg" aria-live="polite"></p>
+  <div class="act-btns"><button type="button" class="btn btn-navy btn-sm" id="sr-new">أعد الترتيب</button></div>
+ </div>
+
+ <div class="act">
+  <h3>بطاقات الأدعية</h3>
+  <p class="act-p">اقلب البطاقات ووصِّل كل مناسبة بالدعاء المناسب لها.</p>
+  <div class="dmem" id="dmem"></div>
+  <p class="act-msg" id="dm-msg" aria-live="polite"></p>
+  <div class="act-btns"><button type="button" class="btn btn-navy btn-sm" id="dm-new">لعبة جديدة</button></div>
  </div>
 </div></section>
 
@@ -204,6 +283,272 @@
   var t = document.getElementById('lang-toggle');
   if (t) t.addEventListener('click', function () {
     setTimeout(function () { memMsg.textContent = ''; wMsg.textContent = ''; newWord(); buildQuiz(); }, 0);
+  });
+})();
+</script>
+<script>(function () {
+  function L(a, e) { return (window.__lang === 'en') ? e : a; }
+  function ard(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  /* ===== word search ===== */
+  var WSW = [['قرآن', "Qur'an"], ['صلاة', 'prayer'], ['مسجد', 'masjid'], ['إيمان', 'faith'], ['صوم', 'fasting'], ['زكاة', 'zakah'], ['دعاء', 'dua'], ['حج', 'hajj']];
+  var WN = 10, wgrid = [], wwords = [], wfound = 0, wstart = null, wsel = [];
+  var srchEl = document.getElementById('srch'), wswEl = document.getElementById('ws-words'), wsMsg = document.getElementById('ws-msg');
+  var POOL = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
+  function wplace(w) {
+    var dirs = [[0, -1], [1, 0], [1, -1]];
+    for (var t = 0; t < 200; t++) {
+      var d = dirs[Math.floor(Math.random() * dirs.length)];
+      var r = Math.floor(Math.random() * WN), c = Math.floor(Math.random() * WN);
+      var ok = true;
+      for (var i = 0; i < w.length; i++) {
+        var rr = r + d[0] * i, cc = c + d[1] * i;
+        if (rr < 0 || rr >= WN || cc < 0 || cc >= WN) { ok = false; break; }
+        var cur = wgrid[rr][cc];
+        if (cur && cur !== w[i]) { ok = false; break; }
+      }
+      if (!ok) continue;
+      for (i = 0; i < w.length; i++) wgrid[r + d[0] * i][c + d[1] * i] = w[i];
+      return true;
+    }
+    return false;
+  }
+  function newWS() {
+    wfound = 0; wstart = null; wsel = []; wsMsg.textContent = '';
+    wgrid = [];
+    for (var r = 0; r < WN; r++) wgrid.push(new Array(WN).fill(''));
+    wwords = shuffle(WSW.slice()).slice(0, 6).filter(function (w) { return wplace(w[0]); });
+    for (r = 0; r < WN; r++) for (var c = 0; c < WN; c++) if (!wgrid[r][c]) wgrid[r][c] = POOL[Math.floor(Math.random() * POOL.length)];
+    renderWS();
+  }
+  function renderWS() {
+    srchEl.innerHTML = '';
+    for (var r = 0; r < WN; r++) for (var c = 0; c < WN; c++) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'sc'; b.textContent = wgrid[r][c];
+      b.setAttribute('data-rc', r + ',' + c);
+      srchEl.appendChild(b);
+    }
+    wswEl.innerHTML = '';
+    wwords.forEach(function (w) {
+      var li = document.createElement('li');
+      li.textContent = L(w[0], w[1]); li.setAttribute('data-w', w[0]);
+      wswEl.appendChild(li);
+    });
+  }
+  function wline(a, b) {
+    var dr = b[0] - a[0], dc = b[1] - a[1];
+    var sr = dr === 0 ? 0 : dr / Math.abs(dr), sc = dc === 0 ? 0 : dc / Math.abs(dc);
+    if (!(dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc))) return null;
+    var cells = [], r = a[0], c = a[1];
+    for (var i = 0; i <= Math.max(Math.abs(dr), Math.abs(dc)); i++) { cells.push([r + sr * i, c + sc * i]); }
+    return cells;
+  }
+  function wpaint(cells) {
+    wsel.forEach(function (rc) { var el = srchEl.querySelector('[data-rc="' + rc[0] + ',' + rc[1] + '"]'); if (el && !el.classList.contains('hit')) el.classList.remove('sel'); });
+    wsel = cells || [];
+    wsel.forEach(function (rc) { var el = srchEl.querySelector('[data-rc="' + rc[0] + ',' + rc[1] + '"]'); if (el) el.classList.add('sel'); });
+  }
+  function wfinish() {
+    if (!wstart) return;
+    var txt = wsel.map(function (rc) { return wgrid[rc[0]][rc[1]]; }).join('');
+    var rev = txt.split('').reverse().join('');
+    var hit = null;
+    wwords.forEach(function (w) { if (w[0] === txt || w[0] === rev) hit = w; });
+    if (hit && !wswEl.querySelector('[data-w="' + hit[0] + '"].done')) {
+      wsel.forEach(function (rc) { var el = srchEl.querySelector('[data-rc="' + rc[0] + ',' + rc[1] + '"]'); if (el) { el.classList.add('hit'); el.classList.remove('sel'); } });
+      var li = wswEl.querySelector('[data-w="' + hit[0] + '"]'); if (li) li.classList.add('done');
+      wfound++;
+      if (wfound === wwords.length) wsMsg.textContent = L('أحسنت! وجدت كل الكلمات.', 'Well done! You found all the words.');
+    } else { wpaint([]); }
+    wstart = null; wsel = [];
+  }
+  srchEl.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest('.sc'); if (!b || b.classList.contains('hit')) return;
+    var rc = b.getAttribute('data-rc').split(','); wstart = [+rc[0], +rc[1]]; wpaint([wstart]);
+    e.preventDefault();
+  });
+  srchEl.addEventListener('pointermove', function (e) {
+    if (!wstart) return;
+    var el = document.elementFromPoint(e.clientX, e.clientY);
+    var b = el && el.closest ? el.closest('.sc') : null; if (!b) return;
+    var rc = b.getAttribute('data-rc').split(',');
+    var cells = wline(wstart, [+rc[0], +rc[1]]);
+    if (cells) wpaint(cells);
+  });
+  window.addEventListener('pointerup', wfinish);
+  document.getElementById('ws-new').addEventListener('click', newWS);
+  newWS();
+
+  /* ===== prophets matching ===== */
+  var MPAIR = [
+    ['نوح', 'صاحب السفينة', 'Nuh (Noah)', 'the Ark'],
+    ['إبراهيم', 'باني الكعبة', 'Ibrahim (Abraham)', 'builder of the Kaaba'],
+    ['يوسف', 'مفسّر الرؤيا', 'Yusuf (Joseph)', 'interpreter of dreams'],
+    ['موسى', 'كليم الله', 'Musa (Moses)', 'spoke with God'],
+    ['داود', 'صاحب الزبور', 'Dawud (David)', 'received the Zabur'],
+    ['سليمان', 'عُلّم منطق الطير', 'Sulayman (Solomon)', 'taught the speech of birds'],
+    ['يونس', 'صاحب الحوت', 'Yunus (Jonah)', 'the whale'],
+    ['أيوب', 'صاحب الصبر', 'Ayyub (Job)', 'patience in trial'],
+    ['عيسى', 'وُلد من غير أب', 'Isa (Jesus)', 'born without a father'],
+    ['محمد ﷺ', 'خاتم الأنبياء', 'Muhammad ﷺ', 'the last of the prophets']
+  ];
+  var mtEl = document.getElementById('match'), mtMsg = document.getElementById('mt-msg');
+  var mleft = null, mright = null, mdone = 0, mround = [];
+  function newMatch() {
+    mleft = null; mright = null; mdone = 0; mtMsg.textContent = '';
+    mround = shuffle(MPAIR.slice()).slice(0, 6);
+    var lefts = shuffle(mround.map(function (p, i) { return { i: i, t: L(p[0], p[2]) }; }));
+    var rights = shuffle(mround.map(function (p, i) { return { i: i, t: L(p[1], p[3]) }; }));
+    mtEl.innerHTML = '<div class="mcol" id="mc-a"></div><div class="mcol" id="mc-b"></div>';
+    var ca = document.getElementById('mc-a'), cb = document.getElementById('mc-b');
+    lefts.forEach(function (o) { ca.appendChild(mbtn(o, 'a')); });
+    rights.forEach(function (o) { cb.appendChild(mbtn(o, 'b')); });
+  }
+  function mbtn(o, side) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'mbtn'; b.textContent = o.t;
+    b.setAttribute('data-i', o.i); b.setAttribute('data-side', side);
+    b.addEventListener('click', function () {
+      if (b.classList.contains('done')) return;
+      if (side === 'a') { if (mleft) mleft.classList.remove('pick'); mleft = b; }
+      else { if (mright) mright.classList.remove('pick'); mright = b; }
+      b.classList.add('pick');
+      if (mleft && mright) {
+        if (mleft.getAttribute('data-i') === mright.getAttribute('data-i')) {
+          mleft.classList.add('done'); mright.classList.add('done');
+          mleft.classList.remove('pick'); mright.classList.remove('pick');
+          mdone++;
+          if (mdone === mround.length) mtMsg.textContent = L('أحسنت! وصلت كل البطاقات.', 'Well done! You matched all the cards.');
+        } else {
+          var a = mleft, c = mright;
+          a.classList.add('no'); c.classList.add('no');
+          setTimeout(function () { a.classList.remove('no', 'pick'); c.classList.remove('no', 'pick'); }, 600);
+        }
+        mleft = null; mright = null;
+      }
+    });
+    return b;
+  }
+  document.getElementById('mt-new').addEventListener('click', newMatch);
+  newMatch();
+
+  /* ===== letter tracing ===== */
+  var TR = [['ا', 'الألف', 'Alif'], ['ب', 'الباء', 'Baa'], ['ت', 'التاء', 'Taa'], ['ث', 'الثاء', 'Thaa'], ['ج', 'الجيم', 'Jeem'], ['ح', 'الحاء', 'Haa'], ['خ', 'الخاء', 'Khaa'], ['د', 'الدال', 'Dal'], ['ذ', 'الذال', 'Dhal'], ['ر', 'الراء', 'Raa'], ['ز', 'الزاي', 'Zay'], ['س', 'السين', 'Seen'], ['ش', 'الشين', 'Sheen'], ['ص', 'الصاد', 'Sad'], ['ض', 'الضاد', 'Dad'], ['ط', 'الطاء', 'Taa'], ['ظ', 'الظاء', 'Zaa'], ['ع', 'العين', 'Ain'], ['غ', 'الغين', 'Ghain'], ['ف', 'الفاء', 'Faa'], ['ق', 'القاف', 'Qaf'], ['ك', 'الكاف', 'Kaf'], ['ل', 'اللام', 'Lam'], ['م', 'الميم', 'Meem'], ['ن', 'النون', 'Noon'], ['ه', 'الهاء', 'Haa'], ['و', 'الواو', 'Waw'], ['ي', 'الياء', 'Yaa']];
+  var cv = document.getElementById('trace'), ctx = cv.getContext('2d'), tri = 0, drawing = false, tname = document.getElementById('trace-name');
+  function trGuide() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.font = '460px Tajawal, serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(18,58,107,.10)';
+    ctx.fillText(TR[tri][0], cv.width / 2, cv.height / 2 + 30);
+    tname.textContent = L('حرف ' + TR[tri][1], 'Letter ' + TR[tri][2]);
+  }
+  function trPos(e) {
+    var r = cv.getBoundingClientRect();
+    return [(e.clientX - r.left) * (cv.width / r.width), (e.clientY - r.top) * (cv.height / r.height)];
+  }
+  cv.addEventListener('pointerdown', function (e) { drawing = true; var p = trPos(e); ctx.beginPath(); ctx.moveTo(p[0], p[1]); e.preventDefault(); });
+  cv.addEventListener('pointermove', function (e) {
+    if (!drawing) return;
+    var p = trPos(e);
+    ctx.strokeStyle = '#d4a447'; ctx.lineWidth = 26; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.lineTo(p[0], p[1]); ctx.stroke();
+  });
+  window.addEventListener('pointerup', function () { drawing = false; });
+  document.getElementById('tr-clear').addEventListener('click', trGuide);
+  document.getElementById('tr-prev').addEventListener('click', function () { tri = (tri + TR.length - 1) % TR.length; trGuide(); });
+  document.getElementById('tr-next').addEventListener('click', function () { tri = (tri + 1) % TR.length; trGuide(); });
+  trGuide();
+
+  /* ===== ordering games (pillars + surahs) ===== */
+  function orderGame(elId, msgId, btnId, items, winAr, winEn) {
+    var el = document.getElementById(elId), msg = document.getElementById(msgId), next = 0;
+    function build() {
+      next = 0; msg.textContent = ''; el.innerHTML = '';
+      shuffle(items.slice()).forEach(function (it, pos) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'ocard'; b.textContent = L(it[0], it[1]);
+        b.setAttribute('data-i', items.indexOf(it));
+        b.addEventListener('click', function () {
+          if (b.classList.contains('picked')) return;
+          if (+b.getAttribute('data-i') === next) {
+            b.classList.add('picked'); b.setAttribute('data-n', L(ard(next + 1), String(next + 1)));
+            next++;
+            if (next === items.length) msg.textContent = L(winAr, winEn);
+          } else {
+            b.classList.add('no');
+            msg.textContent = L('ليست هذه الخطوة التالية، حاول مرة أخرى.', 'Not the next one, try again.');
+            setTimeout(function () { b.classList.remove('no'); }, 500);
+          }
+        });
+        el.appendChild(b);
+      });
+    }
+    document.getElementById(btnId).addEventListener('click', build);
+    build();
+  }
+  orderGame('pillars', 'pl-msg', 'pl-new', [
+    ['الشهادتان', 'The two testimonies'], ['إقام الصلاة', 'Establishing the prayer'], ['إيتاء الزكاة', 'Giving zakah'], ['صوم رمضان', 'Fasting Ramadan'], ['حج البيت', 'Hajj to the House']
+  ], 'أحسنت! هذه هي أركان الإسلام الخمسة بترتيبها.', 'Well done! Those are the five pillars of Islam in order.');
+  orderGame('surahs', 'sr-msg', 'sr-new', [
+    ['الفاتحة', 'Al-Fatihah'], ['العصر', 'Al-Asr'], ['الكوثر', 'Al-Kawthar'], ['الإخلاص', 'Al-Ikhlas'], ['الفلق', 'Al-Falaq'], ['الناس', 'An-Nas']
+  ], 'أحسنت! رتبت السور كما في المصحف.', 'Well done! You ordered the surahs as in the mushaf.');
+
+  /* ===== dua memory cards ===== */
+  var DUA = [
+    ['قبل النوم', 'باسمك اللهم أموت وأحيا', 'before sleep', 'Bismika Allahumma amutu wa ahya'],
+    ['عند الاستيقاظ', 'الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور', 'on waking', 'Alhamdu lillah alladhi ahyana'],
+    ['قبل الطعام', 'بسم الله', 'before eating', 'Bismillah'],
+    ['بعد الطعام', 'الحمد لله الذي أطعمنا وسقانا وجعلنا مسلمين', 'after eating', 'Alhamdu lillah alladhi atamana wa saqana'],
+    ['دخول المسجد', 'اللهم افتح لي أبواب رحمتك', 'entering the masjid', 'Allahumma iftah li abwaba rahmatik'],
+    ['الخروج من المسجد', 'اللهم إني أسألك من فضلك', 'leaving the masjid', 'Allahumma inni asaluka min fadlik']
+  ];
+  var dmEl = document.getElementById('dmem'), dmMsg = document.getElementById('dm-msg');
+  var dfirst = null, dlock = false, ddone = 0;
+  function newDua() {
+    dfirst = null; dlock = false; ddone = 0; dmMsg.textContent = '';
+    var deck = [];
+    DUA.forEach(function (d, i) {
+      deck.push({ i: i, t: L(d[0], d[2]) });
+      deck.push({ i: i, t: L('«' + d[1] + '»', '"' + d[3] + '"') });
+    });
+    shuffle(deck);
+    dmEl.innerHTML = '';
+    deck.forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'dcard';
+      b.setAttribute('data-i', o.i);
+      b.innerHTML = '<span>' + o.t + '</span>';
+      b.addEventListener('click', function () {
+        if (dlock || b.classList.contains('open') || b.classList.contains('done')) return;
+        b.classList.add('open');
+        if (!dfirst) { dfirst = b; return; }
+        if (dfirst.getAttribute('data-i') === b.getAttribute('data-i')) {
+          dfirst.classList.add('done'); b.classList.add('done');
+          dfirst.classList.remove('open'); b.classList.remove('open');
+          dfirst = null; ddone++;
+          if (ddone === DUA.length) dmMsg.textContent = L('أحسنت! وصلت كل دعاء بمناسبته.', 'Well done! You matched every dua to its occasion.');
+        } else {
+          dlock = true; var a = dfirst, c = b;
+          setTimeout(function () { a.classList.remove('open'); c.classList.remove('open'); dlock = false; }, 1400);
+          dfirst = null;
+        }
+      });
+      dmEl.appendChild(b);
+    });
+  }
+  document.getElementById('dm-new').addEventListener('click', newDua);
+  newDua();
+
+  var tt = document.getElementById('lang-toggle');
+  if (tt) tt.addEventListener('click', function () {
+    setTimeout(function () {
+      wsMsg.textContent = ''; mtMsg.textContent = ''; dmMsg.textContent = '';
+      renderWS(); newMatch(); trGuide();
+      document.getElementById('pl-new').click(); document.getElementById('sr-new').click();
+    }, 0);
   });
 })();
 </script>
