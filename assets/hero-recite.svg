@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5a9e"/><stop offset="1" stop-color="#0d2d56"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0cf80"/><stop offset="1" stop-color="#c8992f"/></linearGradient>
+<linearGradient id="thobeW" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9edf3"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#d5dce8"/></linearGradient>
+<linearGradient id="thobeB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8c36d"/><stop offset="1" stop-color="#c9983a"/></linearGradient>
+<radialGradient id="skin" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f3c9a0"/><stop offset="1" stop-color="#d9a074"/></radialGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f4d58a" stop-opacity=".55"/><stop offset="1" stop-color="#f4d58a" stop-opacity="0"/></radialGradient>
+<clipPath id="card"><rect width="640" height="420" rx="26"/></clipPath>
+</defs>
+<g clip-path="url(#card)">
+<rect width="640" height="420" fill="url(#bg)"/>
+<circle cx="320" cy="150" r="190" fill="url(#glow)"/>
+<!-- arched window -->
+<path d="M200 300V150a120 120 0 0 1 240 0V300Z" fill="#0f3466" stroke="url(#gold)" stroke-width="6"/>
+<path d="M214 300V152a106 106 0 0 1 212 0V300Z" fill="#2a6db3" opacity=".55"/>
+<!-- mosque silhouette in window -->
+<g fill="#0d2d56" opacity=".85"><rect x="262" y="220" width="116" height="80"/><path d="M270 220a50 50 0 0 1 100 0Z"/><rect x="246" y="170" width="12" height="130"/><rect x="382" y="170" width="12" height="130"/><path d="M246 170l6-22 6 22zM382 170l6-22 6 22z"/></g>
+<path d="M334 130a22 22 0 1 0 8 30a17 17 0 1 1-8-30z" fill="url(#gold)"/>
+<circle cx="352" cy="118" r="3" fill="#f0cf80"/>
+<!-- clouds -->
+<g fill="#fff" opacity=".85"><ellipse cx="90" cy="86" rx="46" ry="14"/><ellipse cx="116" cy="74" rx="26" ry="14"/><ellipse cx="560" cy="120" rx="40" ry="12"/><ellipse cx="540" cy="110" rx="22" ry="12"/></g>
+<!-- stars -->
+<g fill="#f0cf80"><path d="M60 170l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/><path d="M590 50l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/><path d="M150 40l3 6 6 1-4 4 1 6-6-3-5 3 1-6-4-4 6-1z" opacity=".8"/></g>
+<!-- floor / desk -->
+<rect y="318" width="640" height="102" fill="#0a2447"/>
+<rect y="318" width="640" height="5" fill="url(#gold)"/>
+<!-- rehal stand + quran -->
+<path d="M290 372l30-44 30 44z" fill="#a8741f"/>
+<path d="M240 345l80 14 80-14v-52l-80 14-80-14z" fill="#8a5a14"/>
+<path d="M246 340l74 13V300l-74-13z" fill="#fffaf0"/>
+<path d="M394 340l-74 13V300l74-13z" fill="#f6efe0"/>
+<path d="M246 340l74 13 74-13" stroke="url(#gold)" stroke-width="4" fill="none"/>
+<g stroke="#9c7a2e" stroke-width="2" opacity=".7"><path d="M258 304l50 9M258 314l50 9M258 324l50 9M382 304l-50 9M382 314l-50 9M382 324l-50 9"/></g>
+<!-- sheikh -->
+<g>
+<path d="M30 420c0-62 28-108 90-118l30-8 30 8c62 10 90 56 90 118z" fill="url(#thobeW)"/>
+<path d="M150 294l-18 70M150 294l18 70" stroke="#c4cddb" stroke-width="3"/>
+<path d="M126 276h48v26c0 10-48 10-48 0z" fill="url(#skin)"/>
+<ellipse cx="150" cy="226" rx="52" ry="60" fill="url(#skin)"/>
+<ellipse cx="100" cy="228" rx="7" ry="12" fill="#d9a074"/><ellipse cx="200" cy="228" rx="7" ry="12" fill="#d9a074"/>
+<!-- beard -->
+<path d="M100 232c4 50 24 74 50 74s46-24 50-74c-10 22-26 30-50 30s-40-8-50-30z" fill="#f1f1ee"/>
+<path d="M126 262q24 10 48 0q-24 22-48 0z" fill="#fff"/>
+<path d="M134 268q16 8 32 0" stroke="#b26a5a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<!-- cap -->
+<path d="M98 196c0-36 22-52 52-52s52 16 52 52c-14-8-34-12-52-12s-38 4-52 12z" fill="#fff" stroke="#d8dee8" stroke-width="2"/>
+<g stroke="#d3dae6" stroke-width="2" fill="none"><path d="M112 186c14-6 26-8 38-8s24 2 38 8"/><path d="M120 170c10-4 20-6 30-6s20 2 30 6"/></g>
+<!-- brows, eyes, glasses -->
+<path d="M118 214q12-7 24 0M158 214q12-7 24 0" stroke="#e6e6e2" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g fill="#fff" fill-opacity=".25" stroke="#3a2a14" stroke-width="3.5"><rect x="114" y="220" width="34" height="26" rx="10"/><rect x="152" y="220" width="34" height="26" rx="10"/></g>
+<path d="M148 230h4" stroke="#3a2a14" stroke-width="3.5"/>
+<circle cx="134" cy="234" r="4" fill="#2b1a0a"/><circle cx="172" cy="234" r="4" fill="#2b1a0a"/>
+<path d="M146 240c2 8 8 10 12 6" stroke="#c18a60" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>
+<!-- boy -->
+<g>
+<path d="M440 420c0-50 20-86 70-94l30-6 30 6c50 8 70 44 70 94z" fill="url(#thobeB)"/>
+<path d="M518 322h44v22c0 8-44 8-44 0z" fill="url(#skin)"/>
+<ellipse cx="540" cy="268" rx="46" ry="52" fill="url(#skin)"/>
+<ellipse cx="494" cy="272" rx="6" ry="10" fill="#d9a074"/><ellipse cx="586" cy="272" rx="6" ry="10" fill="#d9a074"/>
+<path d="M494 250c-4-34 14-52 46-52s50 18 46 52c-8-14-22-22-46-22s-38 8-46 22z" fill="#2b1a10"/>
+<path d="M500 214c0-22 16-36 40-36s40 14 40 36c-12-6-26-9-40-9s-28 3-40 9z" fill="#fff" stroke="#d8dee8" stroke-width="2"/>
+<path d="M512 258q8-6 16 0M552 258q8-6 16 0" stroke="#2b1a10" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="520" cy="270" r="4.5" fill="#2b1a0a"/><circle cx="560" cy="270" r="4.5" fill="#2b1a0a"/>
+<circle cx="506" cy="288" r="8" fill="#e58b7a" opacity=".45"/><circle cx="574" cy="288" r="8" fill="#e58b7a" opacity=".45"/>
+<path d="M538 276c-2 6 0 8 4 8" stroke="#c18a60" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="540" cy="300" rx="11" ry="9" fill="#7a2a20"/><ellipse cx="540" cy="304" rx="7" ry="4" fill="#d96b5c"/>
+</g>
+<!-- recitation sound waves -->
+<g fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round" opacity=".95"><path d="M470 300q-14-14 0-28"/><path d="M456 308q-26-22 0-44"/><path d="M442 316q-38-30 0-60"/></g>
+</g>
+<rect x="3" y="3" width="634" height="414" rx="24" fill="none" stroke="url(#gold)" stroke-width="3"/>
+</svg>
