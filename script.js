@@ -1,4 +1,17 @@
 (function () {
+  var tabs = document.querySelectorAll('#for .tab');
+  if (!tabs.length) return;
+  function show(t) {
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i] === t;
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      var p = document.getElementById(tabs[i].getAttribute('aria-controls'));
+      if (p) { if (on) p.removeAttribute('hidden'); else p.setAttribute('hidden', ''); }
+    }
+  }
+  for (var i = 0; i < tabs.length; i++) tabs[i].addEventListener('click', function () { show(this); });
+})();
+(function () {
   var b = document.getElementById('burger'), m = document.getElementById('menu');
   if (b && m) {
     b.addEventListener('click', function () {
