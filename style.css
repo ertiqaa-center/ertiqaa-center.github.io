@@ -293,3 +293,5 @@ html[lang="en"] .links,html[lang="en"] .btn,html[lang="en"] .f label{letter-spac
 .tr span:first-child{font-weight:700;color:var(--navy);background:var(--light)}
 .nt{padding-inline-start:20px;font-size:15px;line-height:1.7;border-inline-start:4px solid var(--navy);background:var(--light);padding-block:10px;border-radius:6px}
 @media(min-width:768px){.grid2{grid-template-columns:1fr 1fr}}
+
+.prog-wide{grid-column:1/-1;border-top:3px solid var(--gold)}
