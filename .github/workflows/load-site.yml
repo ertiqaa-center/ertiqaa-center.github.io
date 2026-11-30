@@ -13,10 +13,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download and unpack site
         run: |
-          curl -fsSL "https://drive.usercontent.google.com/download?id=18X4q1gM0FGubMe1clLzaAz3UQda5jjV8&export=download&confirm=t" -o p00
-          curl -fsSL "https://drive.usercontent.google.com/download?id=1tNO-BFxG6sM6LjFoWdDVoGn3fe6dBShe&export=download&confirm=t" -o p01
-          curl -fsSL "https://drive.usercontent.google.com/download?id=1i52OLmghh6nD4xj4mXNpWuJU_EPD0XD3&export=download&confirm=t" -o p02
-          curl -fsSL "https://drive.usercontent.google.com/download?id=18F44BRFrUeIi7SGD5cFKPyF9oYbtX7ad&export=download&confirm=t" -o p03
+          curl -fsSL "https://drive.usercontent.google.com/download?id=1q7OMj3d6JmfMfrM-_YNuR-TFlrZRlVfz&export=download&confirm=t" -o p00
+          curl -fsSL "https://drive.usercontent.google.com/download?id=1mRK9dN7d1h93mm9I3CmJk5_sEFBdhF40&export=download&confirm=t" -o p01
+          curl -fsSL "https://drive.usercontent.google.com/download?id=1AiAH3QL8xuoMJ2xjkmugOyB1G5RlchcW&export=download&confirm=t" -o p02
+          curl -fsSL "https://drive.usercontent.google.com/download?id=1eQ1uBeF4ikYOuv2wFWD49Kw5IFZOM6Nv&export=download&confirm=t" -o p03
           cat p00 p01 p02 p03 > site.zip
           rm p00 p01 p02 p03
           unzip -o -q site.zip
