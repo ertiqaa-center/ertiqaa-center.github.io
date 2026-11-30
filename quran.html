@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-title-ar="المصحف الشريف — مركز ارتقاء" data-title-en="The Holy Qur'an — Ertiqaa Center" data-desc-ar="نص القرآن الكريم بالرسم العثماني برواية حفص عن عاصم، مقسّمًا على 604 صفحات كترقيم مصحف المدينة." data-desc-en="The Holy Qur'an — Ertiqaa Center">
+<html lang="ar" dir="rtl" data-title-ar="المصحف الشريف — مركز ارتقاء" data-title-en="The Holy Qur'an — Ertiqaa Center" data-desc-ar="مصحف المدينة النبوية برواية حفص عن عاصم، 604 صفحات من النسخة الرقمية لمجمع الملك فهد لطباعة المصحف الشريف." data-desc-en="The Holy Qur'an — Ertiqaa Center">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,6 +27,12 @@
 .mq-basmala{text-align:center;margin:6px 0 12px;color:#123a6b;font-size:calc(var(--mq-size,26px) * .95)}
 .mq-a{display:inline-block;min-width:1.5em;color:#a97a15;font-size:.66em;vertical-align:.35em;font-family:Tajawal,sans-serif;font-weight:700}
 .mq-foot{margin-top:14px;padding-top:10px;border-top:1px solid rgba(212,164,71,.45);text-align:center;color:#a97a15;font-family:Tajawal,sans-serif;font-size:15px;font-weight:700}
+.mq-mode{display:flex;gap:6px}
+.mq-mode button{min-height:44px;border:1px solid #e1e8f1;border-radius:10px;background:#fff;color:#123a6b;font-family:inherit;font-size:15px;font-weight:700;padding:8px 14px;cursor:pointer}
+.mq-mode button.on{background:#123a6b;color:#fff;border-color:#123a6b}
+.mq-imgwrap{background:#fffdf7;border:1px solid #e6d7b4;border-radius:14px;padding:8px;box-shadow:0 10px 30px rgba(18,58,107,.10);text-align:center}
+.mq-imgwrap img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:8px}
+.mushaf.img{padding:0;background:none;border:0;box-shadow:none}.mushaf.img::before{display:none}
 .mq-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
 .mq-nav .btn-ghost2{border:1px solid #d8e0ea;background:#fff;color:#123a6b;min-height:46px;padding:10px 18px;border-radius:12px;font-weight:700;cursor:pointer;font-family:inherit;font-size:16px}
 .mq-nav #mq-pos{color:#51627a;font-size:15px}
@@ -49,16 +55,18 @@
 <section class="sec"><div class="wrap">
  <p class="kicker">المصحف</p><h2>مصحف المدينة — برواية حفص عن عاصم</h2>
  <span class="rule" aria-hidden="true"></span>
- <p class="body">نص القرآن الكريم بالرسم العثماني، مقسّمًا على 604 صفحات كترقيم مصحف المدينة. اختر السورة أو اكتب رقم الصفحة، ثم اقرأ صفحة صفحة.</p>
+ <p class="body">مصحف المدينة النبوية برواية حفص عن عاصم، في 604 صفحات كما طُبع في مجمع الملك فهد. اختر السورة أو اكتب رقم الصفحة، ثم اقرأ صفحة صفحة. وإن أردت خطًّا أكبر فبدّل إلى «نص مقروء».</p>
  <div class="mq-bar">
   <label class="mq-f"><span>السورة</span><select id="mq-surah"></select></label>
   <label class="mq-f"><span>الصفحة</span><input id="mq-page-in" type="number" min="1" max="604" inputmode="numeric" value="1"></label>
   <button type="button" class="btn btn-navy btn-sm" id="mq-go">انتقل</button>
-  <span class="mq-size"><button type="button" id="mq-smaller" aria-label="تصغير الخط">−</button><button type="button" id="mq-bigger" aria-label="تكبير الخط">+</button></span>
+  <span class="mq-mode" role="group" aria-label="طريقة العرض"><button type="button" id="mq-m-img" class="on">صفحات المصحف</button><button type="button" id="mq-m-txt">نص مقروء</button></span>
+  <span class="mq-size" id="mq-size-box"><button type="button" id="mq-smaller" aria-label="تصغير الخط">−</button><button type="button" id="mq-bigger" aria-label="تكبير الخط">+</button></span>
  </div>
  <div class="mushaf" id="mushaf" aria-live="polite"></div>
  <div class="mq-nav"><button type="button" class="btn-ghost2" id="mq-prev">الصفحة السابقة</button><span id="mq-pos"></span><button type="button" class="btn-ghost2" id="mq-next">الصفحة التالية</button></div>
- <p class="note">النص من مشروع تنزيل برخصة CC BY 3.0، منقولًا بلا تعديل. الخط Amiri Quran برخصة SIL OFL. تقسيم الصفحات كترقيم مصحف المدينة (604 صفحات). <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a></p>
+ <p class="note" id="mq-note-img">صفحات المصحف من النسخة الرقمية المجانية لمصحف المدينة النبوية الصادرة عن مجمع الملك فهد لطباعة المصحف الشريف، وتُعرض كما هي دون تعديل. <a href="https://qurancomplex.gov.sa/mushaf-printing" target="_blank" rel="noopener">qurancomplex.gov.sa</a></p>
+ <p class="note" id="mq-note-txt" hidden>النص من مشروع تنزيل برخصة CC BY 3.0، منقولًا بلا تعديل. الخط Amiri Quran برخصة SIL OFL. تقسيم الصفحات كترقيم مصحف المدينة (604 صفحات). <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a></p>
 </div></section>
 
 </main>
@@ -82,8 +90,28 @@
     var s = Q.surahs[i], o = document.createElement('option');
     o.value = s.p; o.textContent = s.n + ' — ' + s.name; sel.appendChild(o);
   }
+  var mode = 'img';
+  try { mode = localStorage.getItem('mq-mode') || 'img'; } catch (e) {}
+  function p3(n) { return ('00' + n).slice(-3); }
   function render(n, push) {
     n = Math.min(604, Math.max(1, n | 0)); cur = n;
+    el.className = 'mushaf' + (mode === 'img' ? ' img' : '');
+    document.getElementById('mq-size-box').style.display = mode === 'img' ? 'none' : '';
+    document.getElementById('mq-note-img').hidden = mode !== 'img';
+    document.getElementById('mq-note-txt').hidden = mode === 'img';
+    document.getElementById('mq-m-img').className = mode === 'img' ? 'on' : '';
+    document.getElementById('mq-m-txt').className = mode === 'img' ? '' : 'on';
+    if (mode === 'img') {
+      el.innerHTML = '<div class="mq-imgwrap"><img src="assets/mushaf/p' + p3(n) + '.webp" width="797" height="1140" decoding="async" alt="' + L('صفحة ' + ar(n) + ' من مصحف المدينة', 'Page ' + n + ' of the Madinah Mushaf') + '"></div>';
+      if (n < 604) { var pr = new Image(); pr.src = 'assets/mushaf/p' + p3(n + 1) + '.webp'; }
+      pos.textContent = window.__lang === 'en' ? ('Page ' + n + ' of 604') : ('صفحة ' + ar(n) + ' من ' + ar(604));
+      inp.value = n;
+      var f2 = false;
+      for (var k2 = 0; k2 < sel.options.length; k2++) if (+sel.options[k2].value === n) f2 = true;
+      sel.value = f2 ? String(n) : '';
+      if (push !== false) { try { history.replaceState(null, '', '#p' + n); } catch (e) {} }
+      return;
+    }
     var ayat = Q.pages[n - 1] || [], h = '<div class="mq-text">';
     for (var i = 0; i < ayat.length; i++) {
       var a = ayat[i];
@@ -114,6 +142,8 @@
   document.getElementById('mq-bigger').addEventListener('click', function () { setSize(size + 2); });
   document.getElementById('mq-smaller').addEventListener('click', function () { setSize(size - 2); });
   setSize(size);
+  document.getElementById('mq-m-img').addEventListener('click', function () { mode = 'img'; try { localStorage.setItem('mq-mode', mode); } catch (e) {} render(cur); });
+  document.getElementById('mq-m-txt').addEventListener('click', function () { mode = 'txt'; try { localStorage.setItem('mq-mode', mode); } catch (e) {} render(cur); });
   var m = (location.hash || '').match(/p(\d+)/);
   render(m ? +m[1] : 1);
   var t = document.getElementById('lang-toggle');

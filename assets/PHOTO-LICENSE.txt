@@ -3,3 +3,4 @@ hero-quran.jpg: https://www.pexels.com/photo/child-reading-quran-in-a-mosque-env
 online-father-son.jpg: https://www.pexels.com/photo/muslim-father-and-son-using-computer-at-home-9127666/ (Timur Weber)
 learn-laptop.jpg: https://www.pexels.com/photo/young-child-engaged-with-laptop-learning-29545227/
 Kept as unused files: hero-recite.jpg (https://www.pexels.com/photo/father-and-son-reading-koran-9127605/, Timur Weber), hero-recite.svg, online-lesson.svg, online-lesson-b.svg (original illustrations made for the center).
+hero-bg.jpg, hero-bg-m.jpg: https://www.pexels.com/photo/father-and-son-reading-koran-9127605/ (Timur Weber), Pexels License. Used as the home hero background (father and son reading Quran).
