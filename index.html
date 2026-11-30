@@ -14,6 +14,11 @@
 <meta property="og:description" content="تعلّم القرآن واللغة العربية من بيتك، مع معلم يتابعك وحدك. الحصة الأولى مجانًا.">
 <meta name="theme-color" content="#123a6b">
 <link rel="icon" href="assets/mark.jpg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مركز ارتقاء">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"مركز ارتقاء للدراسات القرآنية والعربية","alternateName":"Ertiqaa Center for Qur'anic Studies","telephone":"+201107084818","description":"مركز يعلّم القرآن الكريم واللغة العربية عن بُعد، حصصًا فردية."}</script>
 </head>
@@ -162,5 +167,6 @@
 </div>
 <script src="script.js"></script>
 <script src="i18n.js"></script>
+<script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 </body>
 </html>
