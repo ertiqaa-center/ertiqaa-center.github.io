@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "dev.pages.ertiqaa_center_site.twa",
+        "sha256_cert_fingerprints": ["4C:00:AF:FE:7F:B9:8A:BC:CD:5E:C8:3C:3C:AC:29:8E:A1:B8:8E:01:C3:2F:02:E0:50:8E:C1:F3:11:A0:AE:0A"]
+      }
+    }]
