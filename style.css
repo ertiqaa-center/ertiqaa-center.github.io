@@ -304,3 +304,4 @@ html[lang="en"] .links,html[lang="en"] .btn,html[lang="en"] .f label{letter-spac
 .tch p{color:var(--muted);font-size:15.5px}
 @media(min-width:768px){.tgrid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1024px){.tgrid{grid-template-columns:repeat(4,1fr)!important}}
+@media(min-width:1024px){.tgrid{grid-template-columns:repeat(3,1fr)!important}}
