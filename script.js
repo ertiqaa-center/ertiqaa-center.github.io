@@ -15,14 +15,15 @@
   if (!f || !msg) return;
   var WA = 'https://wa.me/201107084818?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%A3%D8%B1%D9%8A%D8%AF+%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84+%D9%81%D9%8A+%D9%85%D8%B1%D9%83%D8%B2+%D8%A7%D8%B1%D8%AA%D9%82%D8%A7%D8%A1+%D9%84%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA+%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%D9%8A%D8%A9+%D9%88%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9.+%D8%A7%D8%B3%D9%85%D9%8A%3A+%0A%D9%88%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC+%D8%A7%D9%84%D8%B0%D9%8A+%D8%A3%D8%B1%D9%8A%D8%AF%D9%87%3A+';
   var btn = f.querySelector('button[type="submit"]');
-  var label = btn ? btn.textContent : 'إرسال البيانات';
+  var isEn = function () { return window.__lang === 'en'; };
+  var label = function () { return isEn() ? 'Send details' : 'إرسال البيانات'; };
 
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!f.checkValidity()) { f.reportValidity(); return; }
     var hp = f.elements['bot-field'];
     if (hp && hp.value) { return; }
-    if (btn) { btn.disabled = true; btn.textContent = 'جارٍ الإرسال...'; }
+    if (btn) { btn.disabled = true; btn.textContent = isEn() ? 'Sending...' : 'جارٍ الإرسال...'; }
     var g = function (n) { var el = f.elements[n]; return el ? (el.value || '').trim() : ''; };
     var data = {
       access_key: '648847bc-a5b4-407a-876a-f122e14d949d',
@@ -40,9 +41,9 @@
       var text = 'السلام عليكم، أريد التسجيل في مركز ارتقاء.\nالاسم: ' + data['الاسم'] + '\nرقم الواتساب: ' + data['رقم الواتساب'] + '\nالبريد: ' + g('email') + '\nالدولة: ' + data['الدولة'] + '\nالبرنامج: ' + data['البرنامج'] + '\nالوقت المناسب: ' + data['الوقت المناسب'];
       var url = 'https://wa.me/201107084818?text=' + encodeURIComponent(text);
       msg.className = 'form-msg err';
-      msg.innerHTML = '<strong>تعذّر الإرسال الآن.</strong> اضغط الزر لإرسال بياناتك على واتساب.<br><a class="btn btn-gold" href="' + url + '" target="_blank" rel="noopener">إرسال على واتساب</a>';
+      msg.innerHTML = isEn() ? '<strong>Sending failed right now.</strong> Tap the button to send your details on WhatsApp.<br><a class="btn btn-gold" href="' + url + '" target="_blank" rel="noopener">Send on WhatsApp</a>' : '<strong>تعذّر الإرسال الآن.</strong> اضغط الزر لإرسال بياناتك على واتساب.<br><a class="btn btn-gold" href="' + url + '" target="_blank" rel="noopener">إرسال على واتساب</a>';
       msg.hidden = false;
-      if (btn) { btn.disabled = false; btn.textContent = label; }
+      if (btn) { btn.disabled = false; btn.textContent = label(); }
     };
     fetch('https://api.web3forms.com/submit', {
       method: 'POST',
@@ -52,10 +53,10 @@
       if (j && j.success) {
         f.hidden = true;
         msg.className = 'form-msg ok';
-        msg.innerHTML = '<strong>تم إرسال بياناتك بنجاح.</strong> سنتواصل معك قريبًا بإذن الله عبر البريد الإلكتروني الذي كتبته.';
+        msg.innerHTML = isEn() ? '<strong>Your details were sent successfully.</strong> We will contact you soon, God willing, by the email you entered.' : '<strong>تم إرسال بياناتك بنجاح.</strong> سنتواصل معك قريبًا بإذن الله عبر البريد الإلكتروني الذي كتبته.';
         msg.hidden = false;
         try { f.reset(); } catch (err) {}
-        if (btn) { btn.disabled = false; btn.textContent = label; }
+        if (btn) { btn.disabled = false; btn.textContent = label(); }
       } else { fail(); }
     }).catch(fail);
   });

@@ -236,3 +236,9 @@ body.lb-open{overflow:hidden}
 }
 .dir-list{max-width:620px}
 .sanad-txt p{max-width:520px}
+
+.lang-btn{flex:none;min-height:44px;padding:8px 14px;border:1.5px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;line-height:1}
+.lang-btn:hover{background:var(--navy);color:#fff}
+.lang-btn[lang="en"]{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html[lang="en"] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html[lang="en"] .links,html[lang="en"] .btn,html[lang="en"] .f label{letter-spacing:0}
