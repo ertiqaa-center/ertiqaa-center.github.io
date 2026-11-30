@@ -275,3 +275,21 @@ html[lang="en"] .links,html[lang="en"] .btn,html[lang="en"] .f label{letter-spac
 .riwaya ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .riwaya li{background:#fff;border:1px solid var(--gold);border-radius:999px;padding:2px 14px;font-weight:700;color:var(--navy)}
 @media(min-width:768px){.tab{flex:1 1 0}.rrow{flex-direction:row;gap:16px}.rk{width:170px;flex:none}}
+
+/* report sample v2 */
+.rbody{padding:16px}
+.rtitle{color:var(--navy);font-weight:700;font-size:19px;text-align:center;line-height:1.6;border-bottom:3px solid var(--gold);padding-bottom:10px;margin-bottom:12px}
+.rto{font-weight:700;color:var(--navy);margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:6px}
+.gc{display:flex;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6}
+.gc:last-child{border-bottom:0}
+.gk{flex:none;width:110px;color:var(--navy);font-weight:700;background:var(--light);margin:-8px 0 -8px -12px;margin-inline:-12px 0;padding:8px 12px}
+.rt{margin:16px 0 8px;padding-inline-start:10px;border-inline-start:4px solid var(--gold);color:var(--navy);font-size:16px}
+.tb{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px;line-height:1.6}
+.th,.tr{display:grid;grid-template-columns:1fr 1.4fr}
+.th{background:#1b5a93;color:#fff;font-weight:700}
+.tr{border-top:1px solid var(--line)}
+.th span,.tr span{padding:8px 10px}
+.tr span:first-child{font-weight:700;color:var(--navy);background:var(--light)}
+.nt{padding-inline-start:20px;font-size:15px;line-height:1.7;border-inline-start:4px solid var(--navy);background:var(--light);padding-block:10px;border-radius:6px}
+@media(min-width:768px){.grid2{grid-template-columns:1fr 1fr}}
