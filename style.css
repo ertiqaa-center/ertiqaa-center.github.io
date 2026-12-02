@@ -482,3 +482,4 @@ section.pnl.open{left:0;right:0;top:0;bottom:0;width:100vw;max-width:none;box-si
 #about.sec{padding:30px 0 6px}#intro-video.sec{padding:10px 0 22px}#hub.sec{padding:10px 0 34px}
 #about .body:last-child,#about p:last-child{margin-bottom:0}
 @media(min-width:768px){#about.sec{padding:40px 0 8px}#intro-video.sec{padding:14px 0 30px}}
+#start.pnl.open{position:fixed}
