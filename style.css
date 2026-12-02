@@ -486,3 +486,7 @@ section.pnl.open{left:0;right:0;top:0;bottom:0;width:100vw;max-width:none;box-si
 .tdet .gallery.tg{margin:12px 0 16px;gap:12px}
 @media(min-width:768px){.tdet .gallery.tg{grid-template-columns:1fr 1fr}.tdet .gallery.tg:has(figure:only-child){grid-template-columns:1fr}.tdet .gallery .g-tall img{aspect-ratio:4/3}}
 section.pnl.contact.open{background:linear-gradient(170deg,var(--navy-2) 0%,var(--navy) 62%,#1b4f8c 100%)}
+.social{margin-top:18px}.social .stitle{margin:0 0 10px;color:#e6c067;font-weight:700;font-size:15px}
+.sicons{display:flex;justify-content:center;gap:12px}
+.sicons a{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(230,192,103,.55);transition:background .2s}
+.sicons a:hover,.sicons a:focus-visible{background:#d4a345;color:#0b2a4f}.sicons svg{width:22px;height:22px}
