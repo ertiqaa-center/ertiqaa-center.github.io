@@ -388,3 +388,20 @@ body{background:linear-gradient(180deg,#f7fafd 0%,#fdfaf2 100%)}
  .hero-mark{left:20%;top:55%;transform:translate(-50%,-50%) rotate(-4deg);width:min(30%,460px);opacity:.13}
  html[dir="ltr"] .hero-mark{left:auto;right:20%;top:55%;transform:translate(50%,-50%) rotate(4deg)}
 }
+
+/* v37 (2026-12-02): original logo on clean white, owner photos, hero */
+.hero-mark{display:none!important}
+.brand img{width:auto!important;height:50px!important;object-fit:contain;background:#fff}
+@media(max-width:767px){.brand img{height:42px!important}}
+.badge{background:#fff!important;border-radius:22px!important;padding:10px!important;width:190px!important;box-shadow:0 12px 32px rgba(0,0,0,.35)!important}
+.badge img{filter:none!important;border-radius:14px}
+@media(min-width:900px){.hero .badge{width:230px!important}}
+.footer img{background:#fff!important;padding:6px;border-radius:12px;filter:none!important}
+.hero{background-image:linear-gradient(180deg,rgba(12,42,79,.58),rgba(12,42,79,.42) 40%,rgba(12,42,79,.84)),url(assets/hero-bg-m.jpg)!important;background-size:cover!important;background-position:12% 20%!important}
+@media(min-width:768px){.hero{background-image:none!important}
+ .hero::before{background-image:linear-gradient(270deg,var(--navy-2) 0%,rgba(12,42,79,.5) 32%,rgba(12,42,79,0) 66%),url(assets/hero-bg.jpg)!important;background-position:left center!important}}
+.gallery{display:grid;grid-template-columns:1fr;gap:16px;margin-top:22px}
+.gallery figure{margin:0;position:relative;border-radius:20px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 10px 28px rgba(18,58,107,.25);background:#fff}
+.gallery img{display:block;width:100%;height:100%;object-fit:cover}
+.gallery figcaption{position:absolute;inset-inline:0;bottom:0;padding:26px 14px 12px;color:#fff;font-weight:700;background:linear-gradient(0deg,rgba(12,42,79,.88),rgba(12,42,79,0))}
+@media(min-width:768px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:auto}.gallery .g-tall{grid-column:1/-1}.gallery .g-tall img{aspect-ratio:16/9;object-position:center 30%}}
