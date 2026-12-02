@@ -485,3 +485,4 @@ section.pnl.open{left:0;right:0;top:0;bottom:0;width:100vw;max-width:none;box-si
 #start.pnl.open{position:fixed}
 .tdet .gallery.tg{margin:12px 0 16px;gap:12px}
 @media(min-width:768px){.tdet .gallery.tg{grid-template-columns:1fr 1fr}.tdet .gallery.tg:has(figure:only-child){grid-template-columns:1fr}.tdet .gallery .g-tall img{aspect-ratio:4/3}}
+section.pnl.contact.open{background:linear-gradient(170deg,var(--navy-2) 0%,var(--navy) 62%,#1b4f8c 100%)}
