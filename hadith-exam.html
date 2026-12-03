@@ -151,7 +151,7 @@ async function send(){
    access_key:KEY,subject:'نتيجة امتحان علوم الحديث: '+name+' ('+sc+'/'+ex.length+')',from_name:'امتحان علوم الحديث',
    'الاسم':name,'الدرجة':sc+' / '+ex.length,'النسبة':Math.round(sc/ex.length*100)+'%','وقت الإرسال':new Date().toLocaleString('ar-EG'),'الإجابات':lines.join('\n')})});
   const j=await r.json();if(!j.success)throw new Error(j.message||'fail');
-  m.innerHTML=`<div class="card center"><div style="font-size:60px">✅</div><h1>تم إرسال إجاباتك</h1><p class="note">شكرًا يا ${name.split(/\s+/)[0]}. وصلت إجاباتك إلى المركز.</p><div class="big">${sc} / ${ex.length}</div><p class="note">درجتك</p></div>`;
+  m.innerHTML=`<div class="card center"><div style="font-size:60px">✅</div><h1>تم إرسال إجاباتك</h1><p class="note">شكرًا يا ${name.split(/\s+/)[0]}. وصلت إجاباتك إلى المركز.</p><div class="big" dir="ltr">${sc} / ${ex.length}</div><p class="note">درجتك</p></div>`;
   window.scrollTo({top:0});
  }catch(e){btn.disabled=false;btn.textContent='إرسال الإجابات';err.textContent='تعذّر الإرسال. تأكد من الاتصال بالإنترنت ثم اضغط مرة أخرى. لا تغلق الصفحة.'}
 }
