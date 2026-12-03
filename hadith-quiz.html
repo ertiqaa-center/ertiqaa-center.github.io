@@ -175,7 +175,7 @@ function end(){
  const p=Math.round(score/list.length*100);
  const msg=p>=90?'ممتاز، بارك الله فيكم':p>=75?'جيد جدًا':p>=50?'جيد، راجعوا الأسئلة الخاطئة':'يحتاج إلى مراجعة الدروس';
  app.innerHTML=`<div class="center"><div class="bar"><i style="width:100%"></i></div><div class="sub">النتيجة النهائية</div>
- <div class="score">${score} / ${list.length}</div><h1>${p}% · ${msg}</h1></div>
+ <div class="score" dir="ltr">${score} / ${list.length}</div><h1>${p}% · ${msg}</h1></div>
  ${wrong.length?`<div class="rev"><h3>أسئلة تحتاج إلى مراجعة (${wrong.length})</h3><ol>${wrong.map(q=>`<li>${q.t}<br><span class="a">الصواب: ${q.o[q.a]}</span></li>`).join('')}</ol></div>`:''}
  <div class="row" style="justify-content:center"><button class="btn g" id="again">اختبار جديد</button></div>`;
  document.getElementById('again').onclick=home;
