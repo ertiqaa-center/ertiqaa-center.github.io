@@ -26,6 +26,13 @@
  .foot{background:#fbfaf6;border-top:1px solid #e6c878;text-align:center;padding:14px;font-size:14px;color:#143a66;font-weight:700}
  .foot small{display:block;color:#7a8497;font-weight:400;font-size:12px;margin-top:4px}
  .missing{background:#fff8e6;border:1px solid #c9a24b;border-radius:12px;padding:30px;text-align:center;color:#7a8497;max-width:420px}
+ .promo{background:#1b2433;text-align:center;padding:16px 14px 18px}
+ .promo p{color:#e6c878;font-size:14px;font-weight:700;margin-bottom:12px}
+ .soc{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+ .soc a{width:46px;height:46px;border-radius:50%;border:1.5px solid #c9a24b;display:flex;align-items:center;justify-content:center;background:transparent;transition:background .2s;text-decoration:none}
+ .soc a:hover{background:#c9a24b}
+ .soc svg{width:22px;height:22px;fill:#e6c878}
+ .soc a:hover svg{fill:#1b2433}
  @media print{body{background:#fff}.card{box-shadow:none}}
 </style>
 </head>
@@ -52,6 +59,13 @@ if(!n||s===null||!t){
    <div class="row"><span>كود النتيجة</span><b class="code">${c||''}</b></div>
   </div>
   <div class="foot">تحت إشراف الدكتور سند بهنسي<small>مركز ارتقاء للدراسات القرآنية والعربية</small></div>
+  <div class="promo"><p>تابع مركز ارتقاء</p><div class="soc">
+   <a href="https://ertiqaa-center-site.pages.dev/" target="_blank" rel="noopener" aria-label="الموقع"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 9h-3a15.6 15.6 0 0 0-1.2-5.3A8 8 0 0 1 19.9 11zM12 4.1c.9 1.2 1.9 3.3 2.1 6.9H9.9c.2-3.6 1.2-5.7 2.1-6.9zM8.3 5.7A15.6 15.6 0 0 0 7.1 11h-3a8 8 0 0 1 4.2-5.3zM4.1 13h3c.1 2.1.6 3.9 1.2 5.3A8 8 0 0 1 4.1 13zM12 19.9c-.9-1.2-1.9-3.3-2.1-6.9h4.2c-.2 3.6-1.2 5.7-2.1 6.9zm3.7-1.6c.6-1.4 1.1-3.2 1.2-5.3h3a8 8 0 0 1-4.2 5.3z"/></svg></a>
+   <a href="https://www.instagram.com/ertqaa_center/" target="_blank" rel="noopener" aria-label="إنستجرام"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.3 4 3.9 2.4 7.1 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8zm5.4-8.8a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/></svg></a>
+   <a href="https://www.facebook.com/share/19uCptcWYT/" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.6V3.6c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.4H7.8V13h2.7v8h3z"/></svg></a>
+   <a href="https://www.tiktok.com/@ertqaacenter" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2 1.8 3.4 4 3.6v3c-1.5 0-2.9-.5-4-1.2v6.4a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.8 2.8 0 1 0 1.9 2.7V3h3z"/></svg></a>
+   <a href="https://wa.me/201107084818" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 0 1 12 4zm-2.9 3.6c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 2.1.9 2.6.7 3 .7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.4 0-.5l-.8-1.8c-.1-.3-.3-.4-.5-.4z"/></svg></a>
+  </div></div>
  </div>`;
 }
 </script>
