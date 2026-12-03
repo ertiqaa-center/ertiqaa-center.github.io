@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بطاقة نتيجة — مركز ارتقاء</title>
+<style>
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f1e8;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:#1b2433}
+ .card{background:#fffdf8;border:2px solid #c9a24b;border-radius:18px;max-width:520px;width:100%;overflow:hidden;box-shadow:0 8px 30px rgba(27,36,51,.15)}
+ .head{background:#1b2433;text-align:center;padding:26px 18px 20px}
+ .head img{height:74px;margin-bottom:10px}
+ .head h1{color:#e6c878;font-size:20px;font-weight:700}
+ .head p{color:#c9cede;font-size:13px;margin-top:4px}
+ .body{padding:26px 24px;text-align:center}
+ .exam{color:#7a8497;font-size:14px;margin-bottom:14px}
+ .nm{font-size:26px;font-weight:800;color:#143a66;margin-bottom:4px}
+ .lbl{color:#7a8497;font-size:13px;margin-bottom:18px}
+ .score{width:150px;height:150px;border-radius:50%;border:6px solid #c9a24b;margin:0 auto 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fbfaf6}
+ .score b{font-size:40px;color:#143a66;line-height:1}
+ .score span{font-size:14px;color:#7a8497;margin-top:6px}
+ .grade{display:inline-block;background:#c9a24b;color:#2a1f00;font-weight:800;font-size:17px;border-radius:999px;padding:8px 26px;margin-bottom:18px}
+ .row{display:flex;justify-content:space-between;border-top:1px dashed #e2dccb;padding:10px 4px;font-size:14px}
+ .row span{color:#7a8497}.row b{color:#1b2433}
+ .code{direction:ltr;font-family:Consolas,monospace;font-size:13px}
+ .foot{background:#fbfaf6;border-top:1px solid #e6c878;text-align:center;padding:14px;font-size:14px;color:#143a66;font-weight:700}
+ .foot small{display:block;color:#7a8497;font-weight:400;font-size:12px;margin-top:4px}
+ .missing{background:#fff8e6;border:1px solid #c9a24b;border-radius:12px;padding:30px;text-align:center;color:#7a8497;max-width:420px}
+ @media print{body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div id="w"></div>
+<script>
+const p=new URLSearchParams(location.search);
+const n=p.get('n'),s=p.get('s'),t=p.get('t'),c=p.get('c'),g=p.get('g'),d=p.get('d');
+const w=document.getElementById('w');
+if(!n||s===null||!t){
+ w.innerHTML='<div class="missing">رابط بطاقة غير مكتمل. تصل هذه البطاقة برابط خاص يُرسل إلى المركز مع كل نتيجة.</div>';
+}else{
+ const pct=Math.round(+s/+t*100);
+ w.innerHTML=`<div class="card">
+  <div class="head"><img src="assets/logo-full.png" alt="مركز ارتقاء" onerror="this.src='assets/logo.png'">
+   <h1>مركز ارتقاء للدراسات القرآنية والعربية</h1><p>نرتقي بك ومعك</p></div>
+  <div class="body">
+   <div class="exam">بطاقة نتيجة امتحان «علوم الحديث وتخريجه»</div>
+   <div class="nm">${n}</div>
+   <div class="lbl">اسم الطالب</div>
+   <div class="score"><b>${pct}%</b><span dir="ltr">${s} / ${t}</span></div>
+   <div class="grade">${g||''}</div>
+   <div class="row"><span>التاريخ</span><b>${d||''}</b></div>
+   <div class="row"><span>كود النتيجة</span><b class="code">${c||''}</b></div>
+  </div>
+  <div class="foot">تحت إشراف الدكتور سند بهنسي<small>مركز ارتقاء للدراسات القرآنية والعربية</small></div>
+ </div>`;
+}
+</script>
+</body>
+</html>
