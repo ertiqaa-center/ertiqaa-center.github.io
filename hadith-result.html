@@ -18,7 +18,7 @@
  .lbl{color:#7a8497;font-size:13px;margin-bottom:18px}
  .score{width:150px;height:150px;border-radius:50%;border:6px solid #c9a24b;margin:0 auto 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fbfaf6}
  .score b{font-size:40px;color:#143a66;line-height:1}
- .score span{font-size:14px;color:#7a8497;margin-top:6px}
+ .score i{font-style:normal}.score span{font-size:14px;color:#7a8497;margin-top:6px}
  .grade{display:inline-block;background:#c9a24b;color:#2a1f00;font-weight:800;font-size:17px;border-radius:999px;padding:8px 26px;margin-bottom:18px}
  .row{display:flex;justify-content:space-between;border-top:1px dashed #e2dccb;padding:10px 4px;font-size:14px}
  .row span{color:#7a8497}.row b{color:#1b2433}
@@ -56,7 +56,7 @@ if(!n||isNaN(s)||!t){
    <div class="exam">بطاقة نتيجة امتحان «علوم الحديث وتخريجه»</div>
    <div class="nm">${n}</div>
    <div class="lbl">اسم الطالب</div>
-   <div class="score"><b>${pct}%</b><span dir="ltr">${s} / ${t}</span></div>
+   <div class="score"><b>${pct}%</b><span style="display:flex;flex-direction:row;direction:ltr;gap:6px"><i>${s}</i><i>/</i><i>${t}</i></span></div>
    <div class="grade">${g||''}</div>
    <div class="row"><span>التاريخ</span><b>${d||''}</b></div>
    <div class="row"><span>كود النتيجة</span><b class="code">${c||''}</b></div>
