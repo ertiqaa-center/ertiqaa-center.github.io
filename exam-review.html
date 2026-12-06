@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>مراجعة الأخطاء | مركز ارتقاء</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f1e8;color:#1b2433;padding:16px;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto}.head{background:#1b2433;border-radius:18px 18px 0 0;text-align:center;padding:22px 16px 16px;border:2px solid #c9a24b;border-bottom:0}.head img{height:64px}.head h1{color:#e6c878;font-size:18px;margin-top:8px}.head p{color:#c9cede;font-size:13px}
+.sum{background:#fffdf8;border:2px solid #c9a24b;border-radius:0 0 18px 18px;padding:18px;text-align:center;margin-bottom:16px}.sum b{color:#143a66;font-size:20px;display:block}.sum span{color:#7a8497;font-size:14px}
+.q{background:#fffdf8;border:1px solid #e2dccb;border-radius:14px;padding:16px;margin-bottom:12px}.q h3{font-size:16px;color:#143a66;margin-bottom:10px}.q h3 small{color:#c9a24b;margin-left:6px}
+.a{border-radius:10px;padding:9px 12px;margin-top:8px;font-size:15px}.a i{display:block;font-style:normal;font-size:12px;font-weight:700;margin-bottom:2px}
+.bad{background:#fdecea;border:1px solid #e8b4ae}.bad i{color:#b3261e}.good{background:#e9f6ee;border:1px solid #a9d6b9}.good i{color:#1d7a43}.ex{background:#fff8e6;border:1px solid #e6c878}.ex i{color:#805b0d}
+.msg{background:#fff8e6;border:1px solid #c9a24b;border-radius:12px;padding:24px;text-align:center;color:#7a8497}
+.foot{text-align:center;color:#143a66;font-weight:700;font-size:14px;margin:18px 0 8px}.foot small{display:block;color:#7a8497;font-weight:400;font-size:12px}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const app=document.getElementById('app');
+function b64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function box(c,l,t){const d=el('div','a '+c);d.appendChild(el('i','',l));d.appendChild(document.createTextNode(t));return d}
+const TITLES={hadith:'علوم الحديث وتخريجه',fiqh:'مدخل إلى دراسة الفقه الإسلامي'};
+(async()=>{
+ try{
+  const h=location.hash.slice(1);if(h.length<3)throw 0;
+  let u=b64u(h.slice(1));
+  if(h[0]==='z'){u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+  const d=JSON.parse(new TextDecoder().decode(u));
+  if(!Array.isArray(d.w))throw 0;
+  const hd=el('div','head');const im=el('img');im.src='/assets/mark2.png';im.alt='مركز ارتقاء';hd.appendChild(im);hd.appendChild(el('h1','','مراجعة أخطاء امتحان «'+(TITLES[d.k]||'')+'»'));hd.appendChild(el('p','','مركز ارتقاء للدراسات القرآنية والعربية'));app.appendChild(hd);
+  const sm=el('div','sum');sm.appendChild(el('b','',String(d.n||'')));sm.appendChild(el('span','',d.w.length?('الأسئلة التي أخطأت فيها: '+d.w.length+' من '+d.t):'لا أخطاء، أحسنت!'));app.appendChild(sm);
+  d.w.forEach((x,i)=>{const q=el('div','q');const h3=el('h3','',x[0]);h3.prepend(el('small','',(i+1)+'.'));q.appendChild(h3);
+   q.appendChild(box('bad','إجابتك',x[1]||'بدون إجابة'));q.appendChild(box('good','الإجابة الصحيحة',x[2]));if(x[3])q.appendChild(box('ex','التعليل',x[3]));app.appendChild(q)});
+  const f=el('div','foot','تحت إشراف الدكتور سند بهنسي');f.appendChild(el('small','','مركز ارتقاء للدراسات القرآنية والعربية'));app.appendChild(f);
+ }catch(e){app.appendChild(el('div','msg','رابط المراجعة غير مكتمل. اطلب الرابط من المركز.'))}
+})();
+</script></body></html>
