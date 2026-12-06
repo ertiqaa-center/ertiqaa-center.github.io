@@ -38,7 +38,7 @@
 </style>
 </head>
 <body>
-<div style="width:100%;max-width:520px"><div id="w"></div><button class="sh" id="shb" style="display:none">مشاركة النتيجة كصورة</button><div id="msg"></div></div>
+<div style="width:100%;max-width:520px"><div id="w"></div><div id="msg"></div></div>
 
 <script>
 function esc(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;",'\'':"&#39;"}[c]))}
@@ -74,13 +74,6 @@ if(!n||isNaN(s)||!t){
  </div>`;
 }
 
-if(n&&!isNaN(s)&&t){
- const un=v=>{const e=document.createElement('textarea');e.innerHTML=v;return e.value};
- const data={n:un(n),s,t,c:un(c),g:un(g),d:un(d)};let blob=null;const b=document.getElementById('shb'),m=document.getElementById('msg');
- b.style.display='block';b.disabled=true;
- ertCardBlob(data).then(x=>{blob=x;b.disabled=false});
- b.onclick=async()=>{if(!blob)return;const r=await ertShare(blob,data.n);m.textContent=r==='downloaded'?'تم حفظ الصورة على الجهاز':''};
-}
 </script>
 </body>
 </html>
