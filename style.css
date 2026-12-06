@@ -490,29 +490,3 @@ section.pnl.contact.open{background:linear-gradient(170deg,var(--navy-2) 0%,var(
 .sicons{display:flex;justify-content:center;gap:12px}
 .sicons a{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(230,192,103,.55);transition:background .2s}
 .sicons a:hover,.sicons a:focus-visible{background:#d4a345;color:#0b2a4f}.sicons svg{width:22px;height:22px}
-
-/* --- packages panel: weekly ladder + ijaza tier --- */
-.pkg-lead{margin:4px 0 16px;color:var(--muted);font-size:16px;line-height:1.7}
-#packages .pkg-grid{grid-template-columns:1fr}
-@media(min-width:760px){#packages .pkg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#packages .pkg{display:flex;flex-direction:column;gap:8px}
-.pkg .tier{align-self:flex-start;font-size:12.5px;font-weight:700;color:#8a6a1c;background:rgba(212,164,71,.14);border:1px solid rgba(212,164,71,.35);border-radius:999px;padding:3px 10px}
-.pkg .tier-gold{color:#0c2a4f;background:var(--gold);border-color:var(--gold)}
-.pkg h3{font-size:21px;color:var(--navy)}
-.pkg .rhythm{margin:0;font-weight:700;font-size:16px;color:var(--navy)}
-.pkg .pl{color:var(--muted);font-size:15.5px}
-.pkg .price{margin-top:6px}
-.pkg .price .usd b{font-size:30px;color:var(--navy)}
-.pkg .split{margin:0;font-size:14.5px;color:var(--muted)}
-.pkg .inc{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
-.pkg .inc li{position:relative;padding-inline-start:24px;font-size:15px;color:var(--ink)}
-.pkg .inc li::before{content:"\2713";position:absolute;inset-inline-start:0;color:#1f7a4d;font-weight:700}
-.pkg .btn{margin-top:auto}
-.pkg-hi{border-color:var(--gold);box-shadow:0 8px 24px rgba(212,164,71,.22)}
-.pkg .pimg{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin:2px 0 4px}
-.pkg-sub{margin:26px 0 2px;font-size:20px;color:var(--navy)}
-.pkg-subnote{margin:0 0 12px;color:var(--muted);font-size:15px}
-.pkg .pend{font-size:19px;font-weight:700;color:var(--navy)}
-.perks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
-@media(min-width:760px){.perks{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.perks li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--ink);text-align:center}
