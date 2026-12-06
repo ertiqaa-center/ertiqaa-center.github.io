@@ -114,6 +114,8 @@ window.ertReviewBlobs=async function(d){
  }
  if(cur.length)pages.push(cur);
  if(!pages.length)pages.push([]);
+ // avoid a last page with a single lonely question
+ for(let k=0;k<2;k++){const L=pages.length;if(L>1&&pages[L-1].length===1&&pages[L-2].length>=3){pages[L-1].unshift(pages[L-2].pop())}}
  const total=pages.length,blobs=[];
  for(let p=0;p<total;p++){
   const cv=document.createElement('canvas');cv.width=RI.W;cv.height=RI.H;const x=cv.getContext('2d');
