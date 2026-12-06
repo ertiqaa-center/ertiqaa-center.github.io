@@ -38,8 +38,8 @@
 </style>
 </head>
 <body>
-<div style="width:100%;max-width:520px"><div id="w"></div><button class="sh" id="shb" style="display:none">مشاركة النتيجة كصورة</button><div id="msg"></div></div>
-<script src="cardimg.js"></script>
+<div style="width:100%;max-width:520px"><div id="w"></div><button class="sh" id="shb" style="display:none" disabled>جارٍ تجهيز الصورة...</button><button class="sh" id="saveb" style="display:none" disabled>حفظ الصورة PNG</button><div id="msg" role="status"></div><img id="preview" alt="معاينة صورة النتيجة، اضغط مطولًا لحفظها" style="display:none;width:100%;margin-top:16px;border-radius:12px"></div>
+
 <script>
 const p=new URLSearchParams(location.search);
 const E=v=>(v||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -50,7 +50,7 @@ if(!n||isNaN(s)||!t){
 }else{
  const pct=Math.round(+s/+t*100);
  w.innerHTML=`<div class="card">
-  <div class="head"><img src="assets/logo-full.png" alt="مركز ارتقاء" onerror="this.src='assets/logo.png'">
+  <div class="head"><img src="/assets/mark2.png" alt="مركز ارتقاء" >
    <h1>مركز ارتقاء للدراسات القرآنية والعربية</h1><p>نرتقي بك ومعك</p></div>
   <div class="body">
    <div class="exam">بطاقة نتيجة امتحان «علوم الحديث وتخريجه»</div>
@@ -72,13 +72,44 @@ if(!n||isNaN(s)||!t){
  </div>`;
 }
 
-if(n&&!isNaN(s)&&t){
- const un=v=>{const e=document.createElement('textarea');e.innerHTML=v;return e.value};
- const data={n:un(n),s,t,c:un(c),g:un(g),d:un(d)};let blob=null;const b=document.getElementById('shb'),m=document.getElementById('msg');
- b.style.display='block';b.disabled=true;
- ertCardBlob(data).then(x=>{blob=x;b.disabled=false});
- b.onclick=async()=>{if(!blob)return;const r=await ertShare(blob,data.n);m.textContent=r==='downloaded'?'تم حفظ الصورة على الجهاز':''};
-}
 </script>
-</body>
+<script>
+/* Result card PNG, generated locally with no student data upload. */
+function ertGrade(s,t){const p=Math.round(s/t*100);return p>=85?'ممتاز':p>=75?'جيد جدًا':p>=65?'جيد':p>=50?'مقبول':'يحتاج إلى مراجعة'}
+function ertLoad(src){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(new Error('تعذر تحميل الشعار'));i.src=src})}
+async function ertCardBlob(d){
+ await document.fonts.ready;
+ const W=1080,H=1780,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');const FF='Tahoma,Arial,sans-serif';
+ const rr=(a,b,w,h,r)=>{x.beginPath();x.roundRect(a,b,w,h,r)};
+ const text=(v,y,size=36,col='#143a66',weight='700',dir='rtl')=>{x.direction=dir;x.textAlign='center';x.fillStyle=col;x.font=weight+' '+size+'px '+FF;x.fillText(String(v),W/2,y,900)};
+ const wrap=(v,y,size,col,max=850)=>{x.font='400 '+size+'px '+FF;let line='',ys=y;for(const w of v.split(/\s+/)){const n=line?line+' '+w:w;if(x.measureText(n).width>max&&line){text(line,ys,size,col,'400');line=w;ys+=size*1.6}else line=n}if(line)text(line,ys,size,col,'400');return ys};
+ x.fillStyle='#f4f1e8';x.fillRect(0,0,W,H);rr(40,40,1000,1700,36);x.save();x.clip();x.fillStyle='#fffdf8';x.fillRect(40,40,1000,1700);x.fillStyle='#1b2433';x.fillRect(40,40,1000,345);
+ const logo=await ertLoad(new URL('/assets/mark2.png',location.href).href);const lh=160,lw=logo.width/logo.height*lh;x.drawImage(logo,(W-lw)/2,70,lw,lh);
+ text('مركز ارتقاء للدراسات القرآنية والعربية',298,42,'#e6c878');text('نرتقي بك ومعك',350,28,'#c9cede','400');
+ const title=document.querySelector('.exam')?.textContent||d.exam||'بطاقة نتيجة الامتحان';wrap(title,445,35,'#7a8497');
+ let fs=64;x.font='800 '+fs+'px '+FF;while(x.measureText(d.n).width>900&&fs>28){fs-=2;x.font='800 '+fs+'px '+FF}text(d.n,585,fs);text('اسم الطالب',635,28,'#7a8497','400');
+ x.beginPath();x.arc(540,835,145,0,Math.PI*2);x.fillStyle='#fbfaf6';x.fill();x.lineWidth=12;x.strokeStyle='#c9a24b';x.stroke();text(Math.round(d.s/d.t*100)+'%',842,88,'#143a66','800','ltr');text(d.s+' / '+d.t,905,34,'#7a8497','400','ltr');
+ const g=d.g||ertGrade(d.s,d.t);x.font='800 40px '+FF;const gw=Math.min(850,x.measureText(g).width+100);rr((W-gw)/2,1030,gw,86,43);x.fillStyle='#c9a24b';x.fill();text(g,1088,40,'#2a1f00');
+ const row=(label,value,y,ltr)=>{x.strokeStyle='#e2dccb';x.setLineDash([8,8]);x.lineWidth=2;x.beginPath();x.moveTo(95,y-65);x.lineTo(985,y-65);x.stroke();x.setLineDash([]);x.direction='rtl';x.textAlign='right';x.fillStyle='#7a8497';x.font='400 28px '+FF;x.fillText(label,970,y-10);x.textAlign='left';x.direction=ltr?'ltr':'rtl';x.fillStyle='#1b2433';x.font='700 28px '+FF;x.fillText(value||'',110,y-10,650)};
+ row('التاريخ',d.d,1210,false);row('كود النتيجة',d.c,1310,true);x.fillStyle='#fbfaf6';x.fillRect(40,1360,1000,140);text('تحت إشراف الدكتور سند بهنسي',1420,36);text('مركز ارتقاء للدراسات القرآنية والعربية',1470,28,'#7a8497','400');
+ x.fillStyle='#1b2433';x.fillRect(40,1510,1000,230);text('تابع مركز ارتقاء',1570,34,'#e6c878');
+ const icons=[...document.querySelectorAll('.soc a svg')];for(let i=0;i<icons.length;i++){const px=540+(i-(icons.length-1)/2)*140,py=1650;x.beginPath();x.arc(px,py,48,0,Math.PI*2);x.lineWidth=3;x.strokeStyle='#c9a24b';x.stroke();x.save();x.translate(px-25,py-25);x.scale(50/24,50/24);x.fillStyle='#e6c878';for(const path of icons[i].querySelectorAll('path'))x.fill(new Path2D(path.getAttribute('d')));x.restore()}
+ x.restore();rr(40,40,1000,1700,36);x.lineWidth=5;x.strokeStyle='#c9a24b';x.stroke();
+ return await new Promise((resolve,reject)=>cv.toBlob(b=>b?resolve(b):reject(new Error('تعذر إنشاء الصورة')),'image/png'));
+}
+async function ertShare(blob,name){
+ const f=new File([blob],'نتيجة-'+(name||'طالب')+'.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return 'shared'}catch(e){if(e.name==='AbortError')return 'cancel'}}
+ ertSave(blob,name);return 'downloaded';
+}
+function ertSave(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='نتيجة-'+(name||'طالب')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+
+if(n&&!isNaN(s)&&t){
+ const data={n:p.get('n'),s,t,c:p.get('c')||'',g:p.get('g')||'',d:p.get('d')||''};let blob=null;
+ const b=document.getElementById('shb'),save=document.getElementById('saveb'),msg=document.getElementById('msg'),preview=document.getElementById('preview');b.style.display='block';save.style.display='block';
+ async function prep(){try{blob=await ertCardBlob(data);b.disabled=false;save.disabled=false;b.textContent='مشاركة النتيجة كصورة';preview.src=URL.createObjectURL(blob);msg.textContent='يمكنك مشاركة الصورة أو حفظها على جهازك.'}catch(e){b.disabled=false;b.textContent='إعادة تجهيز الصورة';msg.textContent='تعذر تجهيز الصورة. تحقق من الاتصال واضغط إعادة التجهيز.'}}
+ b.onclick=async()=>{if(!blob){await prep();return}try{const result=await ertShare(blob,data.n);if(result==='downloaded'){msg.textContent='تم بدء حفظ الصورة. ويمكنك الضغط مطولًا على المعاينة لحفظها.';preview.style.display='block'}}catch(e){msg.textContent='استخدم زر حفظ الصورة أو اضغط مطولًا على المعاينة.';preview.style.display='block'}};
+ save.onclick=()=>{if(!blob)return;ertSave(blob,data.n);preview.style.display='block';msg.textContent='تم بدء تنزيل PNG. على الهاتف يمكنك أيضًا الضغط مطولًا على الصورة لحفظها.'};prep();
+}
+</script></body>
 </html>
