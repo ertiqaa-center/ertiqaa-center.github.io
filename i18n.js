@@ -36,6 +36,8 @@
   "اسأل عن السعر": "Ask for the price",
   "خصم 10% للأخ أو الأخت": "10% off for a brother or sister",
   "خصم 10% عند الدفع مقدمًا": "10% off when paying in advance",
+  "خصم 10% للأخ أو الأخت وخصم 10% عند الدفع مقدمًا، على كل الباقات، وباقات الإجازة كذلك.": "10% off for a brother or sister and 10% off when paying in advance, on every package, ijazah packages included.",
+  "الأسعار المعروضة قبل الخصم، والخصم يُحسب على سعر الباقة.": "Prices shown are before the discount, which is taken off the package price.",
   "السعر بالدولار الأمريكي، ويظهر بعملة بلدك تقريبًا. تفاصيل الدفع تُرسل على واتساب بعد التسجيل.": "The price is in US dollars and shows in your country's currency approximately. Payment details are sent on WhatsApp after registration.",
   "صورة توضيحية: معلم وطالب يتلوان القرآن": "Illustrative photo: a teacher and a student reciting the Qur'an",
   "توجد ثلاث باقات شهرية وباقات للإجازة لمدة ثلاثة شهور، وأسعارها في قسم «الباقات» أعلاه بالدولار الأمريكي والريال السعودي.": "There are three monthly packages and three-month ijazah packages; their prices are in the «Packages» section above, in US dollars and Saudi riyals.",
