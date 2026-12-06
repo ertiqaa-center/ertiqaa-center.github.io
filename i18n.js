@@ -1,5 +1,8 @@
 (function () {
   var EN = {
+  "أعلى باقات المركز · لمدة ثلاثة شهور، مع شيخ مُجاز بالسند المتصل.": "The center's top packages · for three months, with a sheikh licensed with a connected chain of transmission.",
+  "≈ 93 دولارًا شهريًا · الحصة ≈ 7.8 دولارات": "≈ $93 a month · ≈ $7.8 per lesson",
+
   "كل باقة موضّحة بعدد الحصص في الأسبوع، والسعر شهري. أول حصة تجريبية مجانًا.": "Each package is set out by lessons per week, priced monthly. The first lesson is a free trial.",
   "الباقة الأولى": "Package one",
   "الباقة الثانية": "Package two",
