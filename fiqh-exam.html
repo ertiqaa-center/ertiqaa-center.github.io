@@ -70,6 +70,15 @@ function render(){
  });
  document.getElementById('go').onclick=send;
 }
+
+function _b64u(u8){let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function ertReviewLink(kind,name,total,ans,ex){
+ const w=[];ex.forEach((q,i)=>{if(ans[i]!==q.a)w.push([q.t,ans[i]<0?'':q.o[ans[i]],q.o[q.a],q.e||''])});
+ const raw=new TextEncoder().encode(JSON.stringify({k:kind,n:name,t:total,w}));
+ let tag='p',bytes=raw;
+ try{const cs=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));bytes=new Uint8Array(await new Response(cs).arrayBuffer());tag='z'}catch(e){}
+ return 'https://ertiqaa-center-site.pages.dev/exam-review.html#'+tag+_b64u(bytes);
+}
 async function send(){
  const name=document.getElementById('nm').value.trim().replace(/[<>]/g,''),err=document.getElementById('err');
  if(name.split(/\s+/).length<2){err.textContent='من فضلك اكتب اسمك الكامل.';document.getElementById('nm').focus();window.scrollTo({top:0,behavior:'smooth'});return}
@@ -80,11 +89,12 @@ async function send(){
  const code='FIQ-'+crypto.randomUUID().slice(0,8).toUpperCase();
  const pct=Math.round(sc/ex.length*100),grade=pct>=85?'ممتاز':pct>=75?'جيد جدًا':pct>=65?'جيد':pct>=50?'مقبول':'يحتاج إلى مراجعة';
  const card='https://ertiqaa-center-site.pages.dev/fiqh-result.html?n='+encodeURIComponent(name)+'&s='+sc+'&t='+ex.length+'&c='+code+'&g='+encodeURIComponent(grade)+'&d='+encodeURIComponent(new Date().toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'}));
+ const rv=await ertReviewLink('fiqh',name,ex.length,ans,ex);
  try{
   const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
    access_key:KEY,subject:'نتيجة امتحان الفقه: '+name+' ('+sc+'/'+ex.length+')',from_name:'امتحان الفقه',
    'كود النتيجة':code,'التقدير':grade,'بطاقة النتيجة (افتح الرابط لرؤية البطاقة جاهزة للمشاركة)':card,
-   'الاسم':name,'الدرجة':sc+' / '+ex.length,'النسبة':pct+'%','وقت الإرسال':new Date().toLocaleString('ar-EG'),'الإجابات':lines.join('\n')})});
+   'رابط مراجعة الأخطاء (أرسله للطالب)':rv,'الاسم':name,'الدرجة':sc+' / '+ex.length,'النسبة':pct+'%','وقت الإرسال':new Date().toLocaleString('ar-EG'),'الإجابات':lines.join('\n')})});
   const j=await r.json();if(!j.success)throw new Error(j.message||'fail');
   m.innerHTML=`<div class="card center"><div style="font-size:60px">&#10003;</div><h1>تم استلام إجابتك</h1><p class="note">شكرًا يا ${name.split(/\s+/)[0]}. وصلت إجاباتك إلى المركز وستُراجع.</p>${SHOW_SCORE?`<div class="big" dir="ltr">${sc} / ${ex.length}</div><p class="note">درجتك</p>`:''}<p class="note">كود نتيجتك: <b dir="ltr">${code}</b></p><p class="note">${SHOW_SCORE?'خذ لقطة شاشة (سكرين شوت) لهذه الصفحة واحتفظ بها إثباتًا لنتيجتك عند المركز.':'وصلت إجاباتك للمركز، وستُراجع وتُعلَن لك النتيجة من المركز.'}</p></div>`;
   window.scrollTo({top:0});
