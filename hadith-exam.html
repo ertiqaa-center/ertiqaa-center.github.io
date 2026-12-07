@@ -260,7 +260,7 @@ async function send(){
   const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
    access_key:KEY,subject:'نتيجة امتحان علوم الحديث: '+name+' ('+sc+'/'+ex.length+')',from_name:'امتحان علوم الحديث',
    'كود النتيجة':code,'التقدير':grade,'بطاقة النتيجة (افتح الرابط لرؤية البطاقة جاهزة للمشاركة)':card,
-   'رابط مراجعة الأخطاء (أرسله للطالب)':rv,'طريقة إرسال الأخطاء':'افتح رابط مراجعة الأخطاء، ثم اضغط زر «مشاركة صورة الأخطاء» وأرسل الصور للطالب. هذه هي الطريقة الخاصة: الصور تحمل اسم الطالب وأخطاءه فقط، فلا تشاركها مع غيره.','الاسم':name,'الدرجة':sc+' / '+ex.length,'النسبة':pct+'%','وقت الإرسال':new Date().toLocaleString('ar-EG'),'الإجابات':lines.join('\n')})});
+   'رابط مراجعة الأخطاء للمركز (لا ترسل الرابط)':rv,'طريقة إرسال الأخطاء':'افتح رابط مراجعة الأخطاء، ثم اضغط زر «مشاركة صورة الأخطاء» وأرسل الصور للطالب. هذه هي الطريقة الخاصة: الصور تحمل اسم الطالب وأخطاءه فقط، فلا تشاركها مع غيره.','الاسم':name,'الدرجة':sc+' / '+ex.length,'النسبة':pct+'%','وقت الإرسال':new Date().toLocaleString('ar-EG'),'الإجابات':lines.join('\n')})});
   const j=await r.json();if(!j.success)throw new Error(j.message||'fail');
   m.innerHTML=`<div class="card center"><div style="font-size:60px">✅</div><h1>تم استلام إجابتك</h1><p class="note">شكرًا يا ${name.split(/\s+/)[0]}. وصلت إجاباتك إلى المركز وستُراجع.</p>${SHOW_SCORE?`<div class="big" dir="ltr">${sc} / ${ex.length}</div><p class="note">درجتك</p>`:''}<p class="note">كود نتيجتك: <b dir="ltr">${code}</b></p><p class="note">${SHOW_SCORE?'خذ لقطة شاشة (سكرين شوت) لهذه الصفحة واحتفظ بها إثباتًا لنتيجتك عند المركز.':'وصلت إجاباتك للمركز، وستُراجع وتُعلَن لك النتيجة من المركز.'}</p></div>`;
   window.scrollTo({top:0});
