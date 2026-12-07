@@ -1,4 +1,4 @@
-var CACHE = 'ertiqaa-v27';
+var CACHE = 'ertiqaa-v28';
 var CORE = ['/', '/style.css', '/script.js', '/currency.js', '/i18n.js', '/assets/mark2.png', '/assets/logo.png', '/icons/icon-192.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
