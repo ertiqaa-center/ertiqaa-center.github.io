@@ -24,7 +24,7 @@ const app=document.getElementById('app');
 function b64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function box(c,l,t){const d=el('div','a '+c);d.appendChild(el('i','',l));d.appendChild(document.createTextNode(t));return d}
-const TITLES={hadith:'علوم الحديث وتخريجه',fiqh:'مدخل إلى دراسة الفقه الإسلامي'};
+const TITLES={hadith:'علوم الحديث وتخريجه',fiqh:'مدخل إلى دراسة الفقه الإسلامي',tawheed:'التوحيد والإلهيات'};
 (async()=>{
  try{
   const h=location.hash.slice(1);if(h.length<3)throw 0;
