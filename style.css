@@ -37,6 +37,7 @@ a{color:inherit}
 .badge{background:#fff;border-radius:24px;padding:12px;width:200px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .badge img{display:block;width:100%;height:auto}
 .hero h1{font-size:32px;line-height:1.4;font-weight:700;margin-top:8px}
+.brandline{color:#fff;font-size:19px;font-weight:700;letter-spacing:.01em;margin-top:-4px}
 .en{color:var(--gold-2);font-size:17px;letter-spacing:.02em}
 .lead{font-size:19px;max-width:520px;color:#e6eef8}
 .hero-btns{display:flex;flex-direction:column;gap:12px;width:100%;max-width:360px;margin-top:8px}
