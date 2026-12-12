@@ -111,3 +111,6 @@
 
 /* preselect the registration program from a card or track button (data-prog) */
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var a=t.closest('[data-prog]');if(!a)return;var v=a.getAttribute('data-prog');var s=document.getElementById('r-program');if(s&&v){for(var i=0;i<s.options.length;i++){if(s.options[i].value===v){s.value=v;break}}}});
+
+/* فتح استمارة التسجيل مع اختيار البرنامج من رابط الصفحات: /?prog=تحفيظ#register */
+(function(){try{var m=location.search.match(/[?&]prog=([^&]*)/);if(!m)return;var v=decodeURIComponent(m[1].replace(/\+/g,' '));var s=document.getElementById('r-program');if(!s)return;for(var i=0;i<s.options.length;i++){if(s.options[i].value===v){s.value=v;break;}}}catch(e){}})();

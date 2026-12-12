@@ -523,3 +523,15 @@ section.pnl.contact.open{background:linear-gradient(170deg,var(--navy-2) 0%,var(
 
 .sublist{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:10px 0 8px;padding:0}
 .sublist li{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid rgba(212,164,71,.6);background:#fff;color:#123a6b;font-weight:700;font-size:17px}
+
+/* صفحات المسارات */
+.page-h1{color:var(--navy);font-size:29px;line-height:1.45;font-weight:700;margin:2px 0 14px}
+.pg-tint{background:var(--light)}
+.pg-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin:4px 0 18px;max-width:680px}
+.pg-list li{position:relative;padding-inline-start:22px;color:var(--muted);line-height:1.9}
+.pg-list li::before{content:"";position:absolute;inset-inline-start:4px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.pg-cta{margin:14px 0 6px}
+.pg-related{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;color:var(--muted);font-size:16px}
+.pg-related a{color:#a97a15;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(212,164,71,.5);padding-bottom:1px}
+a.lang-btn{display:inline-flex;align-items:center;text-decoration:none}
+@media(min-width:768px){.page-h1{font-size:36px}}
