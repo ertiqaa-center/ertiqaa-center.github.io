@@ -35,6 +35,36 @@ input[type=text]:focus{outline:none;border-color:var(--gold)}
 .socbar a:hover{background:#c9a24b}
 .socbar svg{width:17px;height:17px;fill:#e6c878}
 .socbar a:hover svg{fill:#1b2433}
+
+/* ===== بطاقة النتيجة ===== */
+.rcard{max-width:430px;margin:0 auto 18px;background:#fffdf8;border:3px solid var(--gold);border-radius:22px;overflow:hidden;box-shadow:0 10px 34px rgba(13,43,78,.16)}
+.rcard .rh{background:linear-gradient(135deg,var(--navy),var(--navy2));padding:20px 14px 16px;text-align:center}
+.rcard .rh img{width:76px;height:76px;background:#fff;border-radius:50%;padding:3px;border:2px solid var(--gold)}
+.rcard .rh h2{color:var(--gold2);font-size:17px;margin-top:10px;line-height:1.45;font-weight:700}
+.rcard .rh p{color:#c9cede;font-size:12.5px;margin-top:2px}
+.rcard .rb{padding:20px 16px 16px;text-align:center}
+.rcard .sub{color:#8a6a1f;font-size:13px;font-weight:700}
+.rcard .nm{color:var(--navy);font-size:24px;font-weight:800;margin-top:8px;line-height:1.35}
+.rcard .nml{color:#9aa0ab;font-size:12px;margin-top:2px}
+.rcard .ring{width:172px;height:172px;border-radius:50%;border:9px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:16px auto 14px}
+.rcard .ring b{color:var(--navy);font-size:46px;font-weight:800;line-height:1}
+.rcard .ring span{color:#4a566a;font-size:17px;margin-top:10px}
+.rcard .badge{display:inline-block;background:var(--gold);color:#2a1f00;font-weight:800;font-size:18px;padding:8px 30px;border-radius:999px;margin-bottom:18px}
+.rcard .rows{text-align:right;border-top:1px dashed #d9d3c0}
+.rcard .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:11px 2px;border-bottom:1px dashed #d9d3c0;font-size:15px}
+.rcard .row span{color:#4a566a;font-weight:700}
+.rcard .row b{color:var(--navy)}
+.rcard .sup{padding:16px;text-align:center;border-top:1px solid #efe7d3}
+.rcard .sup b{display:block;color:var(--navy);font-size:15px}
+.rcard .sup span{color:#7a8497;font-size:12px}
+.rcard .rf{background:#1b2433;padding:14px 12px 16px;text-align:center}
+.rcard .rf p{color:var(--gold2);font-size:13.5px;font-weight:700;margin-bottom:12px}
+.rcard .rf .ics{display:flex;justify-content:center;gap:14px}
+.rcard .rf .ics a{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;text-decoration:none}
+.rcard .rf .ics svg{width:20px;height:20px;fill:#e6c878}
+#shr{background:var(--navy);color:#fff}
+.rcard .ring .sc{display:flex;flex-direction:row;justify-content:center;gap:7px;direction:ltr;margin-top:10px}
+.rcard .ring .sc i,.rcard .ring .sc em{font-style:normal;color:#4a566a;font-size:19px;line-height:1}
 </style></head>
 <body>
 <header><div style="display:flex;align-items:center;gap:12px"><img src="assets/mark2.png" alt="شعار مركز ارتقاء" width="52" height="52" style="background:#fff;border-radius:50%;padding:3px;border:2px solid var(--gold)"><div><div class="b">مركز ارتقاء للدراسات القرآنية والعربية</div><div class="s">امتحان علوم القرآن — باحث دكتوراه</div></div></div><div class="b" style="font-size:15px;white-space:nowrap;color:var(--gold)">باحث دكتوراه</div></header>
@@ -194,7 +224,7 @@ const Q=[
 ];
 
 const KEY="648847bc-a5b4-407a-876a-f122e14d949d";
-const SHOW_SCORE=false; // قرار المالك: الدرجة خاصة، الطالب يرى فقط «تم استلام إجابتك»
+const SHOW_SCORE=true; // قرار المالك (١٣ ديسمبر): الطالب يرى بطاقة نتيجته بعد التسليم
 const PICK=[0, 2, 4, 6, 8, 10, 12, 14, 15, 16, 17, 18, 19, 20, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 130];
 const ex=PICK.map(k=>Q[k]);
 const m=document.getElementById('m');
@@ -232,7 +262,7 @@ async function send(){
  if(un.length&&!confirm('لم تجب عن '+ar(un.length)+' سؤال (رقم '+un.map(ar).join('، ')+'). هل تريد الإرسال؟'))return;
  let sc=0;const lines=ex.map((q,i)=>{const ok=ans[i]===q.a;if(ok)sc++;return ar(i+1)+') '+(ans[i]<0?'بدون إجابة':L[ans[i]]+' - '+ar(q.o[ans[i]]))+' ['+(ok?'صح':'خطأ، الصواب: '+L[q.a])+']'});
  const btn=document.getElementById('go');btn.disabled=true;btn.textContent='جارٍ الإرسال...';err.textContent='';
- const code='ERT-'+Date.now().toString(36).toUpperCase()+'-'+sc+'-'+ex.length;
+ const code=shortCode();
  const pct=Math.round(sc/ex.length*100),grade=pct>=85?'ممتاز':pct>=75?'جيد جدًا':pct>=65?'جيد':pct>=50?'مقبول':'يحتاج إلى مراجعة';
  
  const rv=await ertReviewLink('quran',name,ex.length,ans,ex);
@@ -242,9 +272,104 @@ async function send(){
    'كود النتيجة':code,'التقدير':grade,
    'رابط مراجعة الأخطاء للمركز (لا ترسل الرابط)':rv,'طريقة إرسال الأخطاء':'افتح رابط مراجعة الأخطاء، ثم اضغط زر «مشاركة صورة الأخطاء» وأرسل الصور للطالب. هذه هي الطريقة الخاصة: الصور تحمل اسم الطالب وأخطاءه فقط، فلا تشاركها مع غيره.','الاسم':name,'الدرجة':ar(sc)+' / '+ar(ex.length),'النسبة':ar(pct)+'٪','وقت الإرسال':new Date().toLocaleString('ar-EG'),'الإجابات':lines.join('\n')})});
   const j=await r.json();if(!j.success)throw new Error(j.message||'fail');
-  m.innerHTML=`<div class="card center"><div style="font-size:60px">✅</div><h1>تم استلام إجابتك</h1><p class="note">شكرًا يا ${name.split(/\s+/)[0]}. وصلت إجاباتك إلى المركز وستُراجع.</p>${SHOW_SCORE?`<div class="big">${ar(sc)} من ${ar(ex.length)}</div><p class="note">درجتك</p>`:''}<p class="note">كود نتيجتك: <b dir="ltr">${code}</b></p><p class="note">${SHOW_SCORE?'خذ لقطة شاشة (سكرين شوت) لهذه الصفحة واحتفظ بها إثباتًا لنتيجتك عند المركز.':'وصلت إجاباتك للمركز، وستُراجع وتُعلَن لك النتيجة من المركز.'}</p></div>`;
+  showResult({name:name,sc:sc,total:ex.length,pct:pct,grade:grade,code:code});
   window.scrollTo({top:0});
  }catch(e){btn.disabled=false;btn.textContent='إرسال الإجابات';const wa='https://wa.me/201107084818?text='+encodeURIComponent('امتحان علوم القرآن — الاسم: '+name+' — كود النتيجة: '+code+' (تعذّر الإرسال التلقائي)');err.innerHTML='تعذّر الإرسال التلقائي. تأكد من الاتصال بالإنترنت ثم اضغط «إرسال الإجابات» مرة أخرى.<br>وإن استمر التعذّر: إجاباتك محفوظة هنا — كودك <b dir="ltr">'+code+'</b>. خذ لقطة شاشة وأرسلها للمركز على واتساب <a href="'+wa+'" target="_blank" style="color:#c0392b;text-decoration:underline">من هنا</a> ولن تضيع نتيجتك.'}
 }
+
+/* ================= بطاقة النتيجة ================= */
+const SOC=[["الموقع", "https://ertiqaa-center-site.pages.dev/", "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 9h-3a15.6 15.6 0 0 0-1.2-5.3A8 8 0 0 1 19.9 11zM12 4.1c.9 1.2 1.9 3.3 2.1 6.9H9.9c.2-3.6 1.2-5.7 2.1-6.9zM8.3 5.7A15.6 15.6 0 0 0 7.1 11h-3a8 8 0 0 1 4.2-5.3zM4.1 13h3c.1 2.1.6 3.9 1.2 5.3A8 8 0 0 1 4.1 13zM12 19.9c-.9-1.2-1.9-3.3-2.1-6.9h4.2c-.2 3.6-1.2 5.7-2.1 6.9zm3.7-1.6c.6-1.4 1.1-3.2 1.2-5.3h3a8 8 0 0 1-4.2 5.3z"], ["إنستجرام", "https://www.instagram.com/ertqaa_center/", "M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.3 4 3.9 2.4 7.1 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8zm5.4-8.8a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"], ["فيسبوك", "https://www.facebook.com/share/19uCptcWYT/", "M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.6V3.6c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.4H7.8V13h2.7v8h3z"], ["تيك توك", "https://www.tiktok.com/@ertqaacenter", "M16.6 3c.4 2 1.8 3.4 4 3.6v3c-1.5 0-2.9-.5-4-1.2v6.4a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.8 2.8 0 1 0 1.9 2.7V3h3z"], ["واتساب", "https://wa.me/201107084818", "M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 0 1 12 4zm-2.9 3.6c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 2.1.9 2.6.7 3 .7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.4 0-.5l-.8-1.8c-.1-.3-.3-.4-.5-.4z"]];
+function shortCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const b=new Uint8Array(5);try{crypto.getRandomValues(b)}catch(e){for(let i=0;i<5;i++)b[i]=Math.floor(Math.random()*256)}let s='';for(const v of b)s+=A[v%A.length];return s}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SUBJECT='مباحث في علوم القرآن الكريم';
+function showResult(r){
+ r.when=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ window.__res=r;
+ const ics=SOC.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener" aria-label="${s[0]}"><svg viewBox="0 0 24 24"><path d="${s[2]}"/></svg></a>`).join('');
+ m.innerHTML=`<div class="rcard" id="rcard">
+  <div class="rh"><img src="assets/mark2.png" alt="مركز ارتقاء"><h2>مركز ارتقاء للدراسات القرآنية والعربية</h2><p>نرتقي بك ومعك</p></div>
+  <div class="rb">
+   <div class="sub">بطاقة نتيجة امتحان «${SUBJECT}»</div>
+   <div class="nm">${esc(r.name)}</div>
+   <div class="nml">اسم الطالب</div>
+   <div class="ring"><b>${ar(r.pct)}٪</b><span class="sc"><i>${ar(r.sc)}</i><em>/</em><i>${ar(r.total)}</i></span></div>
+   <div class="badge">${r.grade}</div>
+   <div class="rows"><div class="row"><span>التاريخ</span><b>${r.when}</b></div><div class="row"><span>كود النتيجة</span><b dir="ltr" style="letter-spacing:2px">${r.code}</b></div></div>
+  </div>
+  <div class="sup"><b>تحت إشراف الدكتور سند بهنسي</b><span>مركز ارتقاء للدراسات القرآنية والعربية</span></div>
+  <div class="rf"><p>تابع مركز ارتقاء</p><div class="ics">${ics}</div></div>
+ </div>
+ <div class="card center"><button class="btn" id="shr">مشاركة النتيجة كصورة</button><div class="note" id="shrmsg" style="margin-top:10px"></div></div>`;
+ document.getElementById('shr').onclick=shareResult;
+ window.scrollTo({top:0});
+}
+async function shareResult(){
+ const b=document.getElementById('shr'),msg=document.getElementById('shrmsg'),r=window.__res||{};
+ b.disabled=true;b.textContent='جارٍ تجهيز الصورة...';
+ try{
+  const blob=await ertResultBlob(r);
+  const f=new File([blob],'نتيجة-'+(r.name||'طالب')+'.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});msg.textContent='تم فتح المشاركة.'}
+  else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);msg.textContent='تم تنزيل صورة البطاقة على جهازك.'}
+ }catch(e){msg.textContent=(e&&e.name==='AbortError')?'':'تعذر تجهيز الصورة. جرّب مرة أخرى.'}
+ b.disabled=false;b.textContent='مشاركة النتيجة كصورة';
+}
+const RIC={W:1080,H:1650,NAVY:'#0d2b4e',NAVY2:'#143a66',GOLD:'#c9a24b',GOLD2:'#e6c878',CREAM:'#fffdf8',INK:'#1b2433',GREY:'#7a8497',DARK:'#1b2433',FF:'Tahoma,Arial,sans-serif'};
+function ricLogo(){return new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=new URL('assets/mark2.png',location.href).href})}
+async function ertResultBlob(r){
+ await document.fonts.ready;
+ const logo=await ricLogo();
+ const W=RIC.W,H=RIC.H,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ x.fillStyle=RIC.CREAM;x.fillRect(0,0,W,H);
+ // header
+ x.save();x.beginPath();x.roundRect(4,4,W-8,430,42);x.clip();
+ const g=x.createLinearGradient(0,0,W,430);g.addColorStop(0,RIC.NAVY);g.addColorStop(1,RIC.NAVY2);
+ x.fillStyle=g;x.fillRect(0,0,W,430);x.restore();
+ // footer band
+ x.save();x.beginPath();x.roundRect(4,H-214,W-8,210,42);x.clip();x.fillStyle=RIC.DARK;x.fillRect(0,H-214,W,210);x.restore();
+ // logo
+ x.save();x.beginPath();x.arc(540,108,56,0,7);x.fillStyle='#fff';x.fill();x.clip();
+ if(logo){const s=80;x.drawImage(logo,540-s/2,108-s/2,s,s)}x.restore();
+ x.beginPath();x.arc(540,108,56,0,7);x.strokeStyle=RIC.GOLD;x.lineWidth=4;x.stroke();
+ x.direction='rtl';x.textAlign='center';
+ x.fillStyle=RIC.GOLD2;x.font='700 42px '+RIC.FF;x.fillText('مركز ارتقاء للدراسات القرآنية والعربية',540,232,900);
+ x.fillStyle='#c9cede';x.font='400 28px '+RIC.FF;x.fillText('نرتقي بك ومعك',540,278,900);
+ // body
+ x.fillStyle='#8a6a1f';x.font='700 32px '+RIC.FF;x.fillText('بطاقة نتيجة امتحان «'+SUBJECT+'»',540,510,940);
+ x.fillStyle=RIC.NAVY;x.font='800 54px '+RIC.FF;x.fillText(String(r.name||''),540,580,940);
+ x.fillStyle='#9aa0ab';x.font='400 26px '+RIC.FF;x.fillText('اسم الطالب',540,622,900);
+ // ring
+ x.beginPath();x.arc(540,820,150,0,7);x.strokeStyle=RIC.GOLD;x.lineWidth=18;x.stroke();
+ x.fillStyle=RIC.NAVY;x.font='800 90px '+RIC.FF;x.fillText(ar(r.pct)+'٪',540,820,260);
+ x.direction='ltr';x.textAlign='center';x.fillStyle='#4a566a';x.font='400 36px '+RIC.FF;x.fillText(ar(r.sc),466,884,150);x.fillText('/',540,884,40);x.fillText(ar(r.total),614,884,150);x.direction='rtl';x.textAlign='center';
+ // badge
+ x.fillStyle=RIC.GOLD;x.beginPath();x.roundRect(540-150,1010,300,78,39);x.fill();
+ x.fillStyle='#2a1f00';x.font='800 38px '+RIC.FF;x.fillText(String(r.grade||''),540,1062,270);
+ // rows
+ x.setLineDash([12,10]);x.strokeStyle='#d9d3c0';x.lineWidth=2;
+ const row=(y,label,value,valFont)=>{x.direction='rtl';x.textAlign='right';x.fillStyle='#4a566a';x.font='700 34px '+RIC.FF;x.fillText(label,W-70,y,420);
+  x.textAlign='left';x.fillStyle=RIC.NAVY;x.font=valFont;x.fillText(String(value),70,y,520)};
+ x.beginPath();x.moveTo(70,1130);x.lineTo(W-70,1130);x.stroke();
+ row(1186,'التاريخ',r.when,'700 32px '+RIC.FF);
+ x.beginPath();x.moveTo(70,1222);x.lineTo(W-70,1222);x.stroke();
+ x.direction='rtl';x.textAlign='right';x.fillStyle='#4a566a';x.font='700 34px '+RIC.FF;x.fillText('كود النتيجة',W-70,1278,420);
+ x.textAlign='left';x.fillStyle=RIC.NAVY;x.font='800 36px '+RIC.FF;x.fillText(String(r.code||''),70,1278,400);
+ x.beginPath();x.moveTo(70,1314);x.lineTo(W-70,1314);x.stroke();
+ x.setLineDash([]);
+ // supervision
+ x.direction='rtl';x.textAlign='center';
+ x.fillStyle=RIC.NAVY;x.font='700 34px '+RIC.FF;x.fillText('تحت إشراف الدكتور سند بهنسي',540,1366,900);
+ x.fillStyle=RIC.GREY;x.font='400 26px '+RIC.FF;x.fillText('مركز ارتقاء للدراسات القرآنية والعربية',540,1406,900);
+ // footer
+ x.fillStyle=RIC.GOLD2;x.font='700 32px '+RIC.FF;x.fillText('تابع مركز ارتقاء',540,H-146,900);
+ const n=SOC.length,gap=112,start=540-(n-1)*gap/2;
+ SOC.forEach((s,i)=>{const cx=start+i*gap,cy=H-72;
+  x.beginPath();x.arc(cx,cy,36,0,7);x.strokeStyle=RIC.GOLD;x.lineWidth=3;x.stroke();
+  const p=new Path2D(s[2]);x.save();x.translate(cx-11,cy-11);x.scale(22/24,22/24);x.fillStyle=RIC.GOLD2;x.fill(p);x.restore()});
+ // border
+ x.strokeStyle=RIC.GOLD;x.lineWidth=6;x.beginPath();x.roundRect(4,4,W-8,H-8,42);x.stroke();
+ return await new Promise((res,rej)=>cv.toBlob(v=>v?res(v):rej(new Error('png')),'image/png'));
+}
+
 render();
 </script></body></html>
