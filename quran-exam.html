@@ -63,8 +63,7 @@ input[type=text]:focus{outline:none;border-color:var(--gold)}
 .rcard .rf .ics a{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;text-decoration:none}
 .rcard .rf .ics svg{width:20px;height:20px;fill:#e6c878}
 #shr{background:var(--navy);color:#fff}
-.rcard .ring .sc{display:flex;flex-direction:row;justify-content:center;gap:7px;direction:ltr;margin-top:10px}
-.rcard .ring .sc i,.rcard .ring .sc em{font-style:normal;color:#4a566a;font-size:19px;line-height:1}
+.rcard .ring span{font-size:19px}
 </style></head>
 <body>
 <header><div style="display:flex;align-items:center;gap:12px"><img src="assets/mark2.png" alt="شعار مركز ارتقاء" width="52" height="52" style="background:#fff;border-radius:50%;padding:3px;border:2px solid var(--gold)"><div><div class="b">مركز ارتقاء للدراسات القرآنية والعربية</div><div class="s">امتحان علوم القرآن — باحث دكتوراه</div></div></div><div class="b" style="font-size:15px;white-space:nowrap;color:var(--gold)">باحث دكتوراه</div></header>
@@ -292,7 +291,7 @@ function showResult(r){
    <div class="sub">بطاقة نتيجة امتحان «${SUBJECT}»</div>
    <div class="nm">${esc(r.name)}</div>
    <div class="nml">اسم الطالب</div>
-   <div class="ring"><b>${ar(r.pct)}٪</b><span class="sc"><i>${ar(r.sc)}</i><em>/</em><i>${ar(r.total)}</i></span></div>
+   <div class="ring"><b>${ar(r.pct)}٪</b><span>${ar(r.sc)} من ${ar(r.total)}</span></div>
    <div class="badge">${r.grade}</div>
    <div class="rows"><div class="row"><span>التاريخ</span><b>${r.when}</b></div><div class="row"><span>كود النتيجة</span><b dir="ltr" style="letter-spacing:2px">${r.code}</b></div></div>
   </div>
@@ -341,7 +340,7 @@ async function ertResultBlob(r){
  // ring
  x.beginPath();x.arc(540,820,150,0,7);x.strokeStyle=RIC.GOLD;x.lineWidth=18;x.stroke();
  x.fillStyle=RIC.NAVY;x.font='800 90px '+RIC.FF;x.fillText(ar(r.pct)+'٪',540,820,260);
- x.direction='ltr';x.textAlign='center';x.fillStyle='#4a566a';x.font='400 36px '+RIC.FF;x.fillText(ar(r.sc),466,884,150);x.fillText('/',540,884,40);x.fillText(ar(r.total),614,884,150);x.direction='rtl';x.textAlign='center';
+ x.direction='rtl';x.textAlign='center';x.fillStyle='#4a566a';x.font='400 36px '+RIC.FF;x.fillText(ar(r.sc)+' من '+ar(r.total),540,884,340);
  // badge
  x.fillStyle=RIC.GOLD;x.beginPath();x.roundRect(540-150,1010,300,78,39);x.fill();
  x.fillStyle='#2a1f00';x.font='800 38px '+RIC.FF;x.fillText(String(r.grade||''),540,1062,270);
