@@ -199,19 +199,20 @@ const PICK=[0, 2, 4, 6, 8, 10, 12, 14, 15, 16, 17, 18, 19, 20, 21, 23, 25, 27, 2
 const ex=PICK.map(k=>Q[k]);
 const m=document.getElementById('m');
 const L=["أ","ب","ج","د"];
+const ARD="٠١٢٣٤٥٦٧٨٩";const ar=s=>String(s).replace(/[0-9]/g,d=>ARD[+d]);
 let ans=new Array(ex.length).fill(-1);
 function render(){
  m.innerHTML=`<div class="card"><h1>امتحان علوم القرآن الكريم</h1>
- <p class="note">${ex.length} سؤالًا من الاختيار من متعدد، من مقرر الكتاب كله. اختر إجابة واحدة لكل سؤال، ثم اضغط «إرسال الإجابات». تُرسل النتيجة تلقائيًا إلى المركز.</p>
+ <p class="note">${ar(ex.length)} سؤالًا من الاختيار من متعدد، من مقرر الكتاب كله. اختر إجابة واحدة لكل سؤال، ثم اضغط «إرسال الإجابات». تُرسل النتيجة تلقائيًا إلى المركز.</p>
  <label class="f" for="nm">الاسم الكامل</label><input type="text" id="nm" autocomplete="name" placeholder="اكتب اسمك الثلاثي">
  </div>
- <div class="prog"><span id="pc">0 / ${ex.length}</span><i><b id="pb"></b></i></div>
- ${ex.map((q,i)=>`<div class="card"><div class="q"><small>${i+1}.</small> ${q.t}</div>${q.o.map((t,k)=>`<label class="o" data-i="${i}"><input type="radio" name="q${i}" value="${k}"><span>${L[k]}) ${t}</span></label>`).join('')}</div>`).join('')}
+ <div class="prog"><span id="pc">${ar(0)} / ${ar(ex.length)}</span><i><b id="pb"></b></i></div>
+ ${ex.map((q,i)=>`<div class="card"><div class="q"><small>${ar(i+1)}.</small> ${ar(q.t)}</div>${q.o.map((t,k)=>`<label class="o" data-i="${i}"><input type="radio" name="q${i}" value="${k}"><span>${L[k]}) ${ar(t)}</span></label>`).join('')}</div>`).join('')}
  <div class="card"><button class="btn" id="go">إرسال الإجابات</button><div class="err" id="err"></div></div>`;
  m.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{
   const i=+r.name.slice(1);ans[i]=+r.value;
   m.querySelectorAll('label.o[data-i="'+i+'"]').forEach(l=>l.classList.toggle('sel',l.querySelector('input').checked));
-  const d=ans.filter(x=>x>=0).length;document.getElementById('pc').textContent=d+' / '+ex.length;document.getElementById('pb').style.width=(d/ex.length*100)+'%';
+  const d=ans.filter(x=>x>=0).length;document.getElementById('pc').textContent=ar(d)+' / '+ar(ex.length);document.getElementById('pb').style.width=(d/ex.length*100)+'%';
  });
  document.getElementById('go').onclick=send;
 }
@@ -228,8 +229,8 @@ async function send(){
  const name=document.getElementById('nm').value.trim(),err=document.getElementById('err');
  if(name.split(/\s+/).length<2){err.textContent='من فضلك اكتب اسمك الكامل.';document.getElementById('nm').focus();window.scrollTo({top:0,behavior:'smooth'});return}
  const un=ans.map((a,i)=>a<0?i+1:0).filter(Boolean);
- if(un.length&&!confirm('لم تجب عن '+un.length+' سؤال (رقم '+un.join('، ')+'). هل تريد الإرسال؟'))return;
- let sc=0;const lines=ex.map((q,i)=>{const ok=ans[i]===q.a;if(ok)sc++;return (i+1)+') '+(ans[i]<0?'بدون إجابة':L[ans[i]]+' - '+q.o[ans[i]])+' ['+(ok?'صح':'خطأ، الصواب: '+L[q.a])+']'});
+ if(un.length&&!confirm('لم تجب عن '+ar(un.length)+' سؤال (رقم '+un.map(ar).join('، ')+'). هل تريد الإرسال؟'))return;
+ let sc=0;const lines=ex.map((q,i)=>{const ok=ans[i]===q.a;if(ok)sc++;return ar(i+1)+') '+(ans[i]<0?'بدون إجابة':L[ans[i]]+' - '+ar(q.o[ans[i]]))+' ['+(ok?'صح':'خطأ، الصواب: '+L[q.a])+']'});
  const btn=document.getElementById('go');btn.disabled=true;btn.textContent='جارٍ الإرسال...';err.textContent='';
  const code='ERT-'+Date.now().toString(36).toUpperCase()+'-'+sc+'-'+ex.length;
  const pct=Math.round(sc/ex.length*100),grade=pct>=85?'ممتاز':pct>=75?'جيد جدًا':pct>=65?'جيد':pct>=50?'مقبول':'يحتاج إلى مراجعة';
@@ -237,11 +238,11 @@ async function send(){
  const rv=await ertReviewLink('quran',name,ex.length,ans,ex);
  try{
   const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
-   access_key:KEY,subject:'نتيجة امتحان علوم القرآن: '+name+' ('+sc+'/'+ex.length+')',from_name:'امتحان علوم القرآن',
+   access_key:KEY,subject:'نتيجة امتحان علوم القرآن: '+name+' ('+ar(sc)+'/'+ar(ex.length)+')',from_name:'امتحان علوم القرآن',
    'كود النتيجة':code,'التقدير':grade,
-   'رابط مراجعة الأخطاء للمركز (لا ترسل الرابط)':rv,'طريقة إرسال الأخطاء':'افتح رابط مراجعة الأخطاء، ثم اضغط زر «مشاركة صورة الأخطاء» وأرسل الصور للطالب. هذه هي الطريقة الخاصة: الصور تحمل اسم الطالب وأخطاءه فقط، فلا تشاركها مع غيره.','الاسم':name,'الدرجة':sc+' / '+ex.length,'النسبة':pct+'%','وقت الإرسال':new Date().toLocaleString('ar-EG'),'الإجابات':lines.join('\n')})});
+   'رابط مراجعة الأخطاء للمركز (لا ترسل الرابط)':rv,'طريقة إرسال الأخطاء':'افتح رابط مراجعة الأخطاء، ثم اضغط زر «مشاركة صورة الأخطاء» وأرسل الصور للطالب. هذه هي الطريقة الخاصة: الصور تحمل اسم الطالب وأخطاءه فقط، فلا تشاركها مع غيره.','الاسم':name,'الدرجة':ar(sc)+' / '+ar(ex.length),'النسبة':ar(pct)+'٪','وقت الإرسال':new Date().toLocaleString('ar-EG'),'الإجابات':lines.join('\n')})});
   const j=await r.json();if(!j.success)throw new Error(j.message||'fail');
-  m.innerHTML=`<div class="card center"><div style="font-size:60px">✅</div><h1>تم استلام إجابتك</h1><p class="note">شكرًا يا ${name.split(/\s+/)[0]}. وصلت إجاباتك إلى المركز وستُراجع.</p>${SHOW_SCORE?`<div class="big" dir="ltr">${sc} / ${ex.length}</div><p class="note">درجتك</p>`:''}<p class="note">كود نتيجتك: <b dir="ltr">${code}</b></p><p class="note">${SHOW_SCORE?'خذ لقطة شاشة (سكرين شوت) لهذه الصفحة واحتفظ بها إثباتًا لنتيجتك عند المركز.':'وصلت إجاباتك للمركز، وستُراجع وتُعلَن لك النتيجة من المركز.'}</p></div>`;
+  m.innerHTML=`<div class="card center"><div style="font-size:60px">✅</div><h1>تم استلام إجابتك</h1><p class="note">شكرًا يا ${name.split(/\s+/)[0]}. وصلت إجاباتك إلى المركز وستُراجع.</p>${SHOW_SCORE?`<div class="big">${ar(sc)} من ${ar(ex.length)}</div><p class="note">درجتك</p>`:''}<p class="note">كود نتيجتك: <b dir="ltr">${code}</b></p><p class="note">${SHOW_SCORE?'خذ لقطة شاشة (سكرين شوت) لهذه الصفحة واحتفظ بها إثباتًا لنتيجتك عند المركز.':'وصلت إجاباتك للمركز، وستُراجع وتُعلَن لك النتيجة من المركز.'}</p></div>`;
   window.scrollTo({top:0});
  }catch(e){btn.disabled=false;btn.textContent='إرسال الإجابات';const wa='https://wa.me/201107084818?text='+encodeURIComponent('امتحان علوم القرآن — الاسم: '+name+' — كود النتيجة: '+code+' (تعذّر الإرسال التلقائي)');err.innerHTML='تعذّر الإرسال التلقائي. تأكد من الاتصال بالإنترنت ثم اضغط «إرسال الإجابات» مرة أخرى.<br>وإن استمر التعذّر: إجاباتك محفوظة هنا — كودك <b dir="ltr">'+code+'</b>. خذ لقطة شاشة وأرسلها للمركز على واتساب <a href="'+wa+'" target="_blank" style="color:#c0392b;text-decoration:underline">من هنا</a> ولن تضيع نتيجتك.'}
 }

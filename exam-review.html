@@ -21,6 +21,7 @@
 </style></head><body><div class="wrap" id="app"></div>
 <script>
 const app=document.getElementById('app');
+const ARD="٠١٢٣٤٥٦٧٨٩";const ar=s=>String(s).replace(/[0-9]/g,d=>ARD[+d]);
 function b64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function box(c,l,t){const d=el('div','a '+c);d.appendChild(el('i','',l));d.appendChild(document.createTextNode(t));return d}
@@ -71,7 +72,7 @@ function riPageBg(x,first,pageNo,total,d){
   x.direction='rtl';x.textAlign='center';x.fillStyle='#e6c878';x.font='700 32px '+RI.FF;
   x.fillText('مراجعة الأخطاء — '+d.n,RI.W/2,RI.M+58,900);
   x.fillStyle='#c9cede';x.font='400 24px '+RI.FF;
-  x.fillText('صفحة '+(pageNo)+' من '+total,RI.W/2,RI.M+104,900);
+  x.fillText('صفحة '+ar(pageNo)+' من '+ar(total),RI.W/2,RI.M+104,900);
  }
  x.direction='rtl';x.textAlign='center';x.fillStyle=RI.GREY;x.font='400 24px '+RI.FF;
  x.fillText('تحت إشراف الدكتور سند بهنسي — مركز ارتقاء للدراسات القرآنية والعربية',RI.W/2,RI.H-56,960);
@@ -82,7 +83,7 @@ function riDrawBlock(x,b,top){
  x.beginPath();x.roundRect(left,top,bw,b.h,20);x.fill();x.stroke();
  let y=top+pad+24;
  x.direction='rtl';x.textAlign='right';x.fillStyle=RI.GOLD;x.font='700 24px '+RI.FF;
- x.fillText('السؤال '+b.n,left+bw-pad,y,300);
+ x.fillText('السؤال '+ar(b.n),left+bw-pad,y,300);
  y+=30;
  x.fillStyle=RI.NAVY2;x.font='800 30px '+RI.FF;
  for(const l of b.ql){x.fillText(l,left+bw-pad,y,qw);y+=44}
@@ -130,7 +131,7 @@ window.ertReviewBlobs=async function(d){
    x.fillText('مراجعة أخطاء امتحان «'+(TITLES[d.k]||'')+'»',RI.W/2,RI.M+340,940);
    x.fillStyle=RI.NAVY2;x.font='800 46px '+RI.FF;x.fillText(String(d.n||''),RI.W/2,RI.M+470,900);
    x.fillStyle=RI.GREY;x.font='400 28px '+RI.FF;
-   x.fillText(items.length?('الأسئلة التي أخطأت فيها: '+items.length+' من '+(d.t||'')):'لا أخطاء، أحسنت!',RI.W/2,RI.M+520,900);
+   x.fillText(items.length?('الأسئلة التي أخطأت فيها: '+ar(items.length)+' من '+ar(d.t||'')):'لا أخطاء، أحسنت!',RI.W/2,RI.M+520,900);
   }
   let top=first?firstTop:contTop;
   if(!items.length&&first){x.fillStyle=RI.NAVY2;x.font='800 40px '+RI.FF;x.textAlign='center';x.fillText('لا أخطاء، أحسنت!',RI.W/2,top+80,900)}
@@ -145,10 +146,10 @@ async function ertReviewPrepare(d,shb,svb,shm,th){
   try{
    blobs=await window.ertReviewBlobs(d);
    shb.disabled=false;svb.disabled=false;svb.style.display='block';
-   shb.textContent='مشاركة صورة الأخطاء';svb.textContent='حفظ الصور PNG ('+blobs.length+')';
-   shm.textContent=blobs.length===1?'صورة واحدة جاهزة للمشاركة.':'الصور جاهزة ('+blobs.length+' صفحات). يمكنك مشاركتها أو حفظها.';
+   shb.textContent='مشاركة صورة الأخطاء';svb.textContent='حفظ الصور PNG ('+ar(blobs.length)+')';
+   shm.textContent=blobs.length===1?'صورة واحدة جاهزة للمشاركة.':'الصور جاهزة ('+ar(blobs.length)+' صفحات). يمكنك مشاركتها أو حفظها.';
    th.innerHTML='';
-   blobs.forEach((b,i)=>{const f=document.createElement('figure');const im=document.createElement('img');im.src=URL.createObjectURL(b);im.alt='صفحة '+(i+1);const c=document.createElement('figcaption');c.textContent='صفحة '+(i+1);f.appendChild(im);f.appendChild(c);th.appendChild(f)});
+   blobs.forEach((b,i)=>{const f=document.createElement('figure');const im=document.createElement('img');im.src=URL.createObjectURL(b);im.alt='صفحة '+ar(i+1);const c=document.createElement('figcaption');c.textContent='صفحة '+ar(i+1);f.appendChild(im);f.appendChild(c);th.appendChild(f)});
   }catch(e){shb.disabled=false;shb.textContent='إعادة تجهيز الصورة';shm.textContent='تعذر تجهيز الصورة. تحقق من الاتصال ثم اضغط إعادة التجهيز.'}
  };
  const fname=i=>'أخطاء-'+(d.n||'طالب')+(blobs.length>1?'-'+(i+1):'')+'.png';

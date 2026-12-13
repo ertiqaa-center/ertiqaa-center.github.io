@@ -211,11 +211,12 @@ const app=document.getElementById('app');
 let list=[],i=0,score=0,wrong=[],locked=false;
 const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
 const L=["أ","ب","ج","د"];
+const ARD="٠١٢٣٤٥٦٧٨٩";const ar=s=>String(s).replace(/[0-9]/g,d=>ARD[+d]);
 function home(){
  app.innerHTML=`<div class="center"><div style="font-size:64px">📚</div><h1>اختبار علوم القرآن الكريم</h1>
- <p class="sub">${Q.length} سؤالًا تغطي مقرر علوم القرآن كله على ورقة الأهداف</p>
+ <p class="sub">${ar(Q.length)} سؤالًا تغطي مقرر علوم القرآن كله على ورقة الأهداف</p>
  <div class="modes">
- <button class="btn g" data-m="all">كل الأسئلة بالترتيب (${Q.length})</button>
+ <button class="btn g" data-m="all">كل الأسئلة بالترتيب (${ar(Q.length)})</button>
  <button class="btn" data-m="r20">٢٠ سؤالًا عشوائيًا</button>
  <button class="btn" data-m="r10">١٠ أسئلة عشوائية (سريع)</button>
  </div><p class="sub" style="margin-top:20px;font-size:16px">اضغط على الإجابة، ثم «التالي». يمكن استخدام الأسهم والمفاتيح ١–٤ و Enter</p></div>`;
@@ -229,10 +230,10 @@ function start(m){
 function show(){
  const q=list[i];locked=false;
  app.innerHTML=`<div class="bar"><i style="width:${i/list.length*100}%"></i></div>
- <div class="meta"><span>السؤال ${i+1} من ${list.length}</span><span>الدرجة: ${score}</span></div>
- <div class="q">${q.t}</div>
- <div class="opts">${q.o.map((t,k)=>`<button class="opt" data-k="${k}"><span class="n">${L[k]}</span><span>${t}</span></button>`).join('')}</div>
- <div class="exp" id="exp"><b>التوضيح:</b> ${q.e}</div>
+ <div class="meta"><span>السؤال ${ar(i+1)} من ${ar(list.length)}</span><span>الدرجة: ${ar(score)}</span></div>
+ <div class="q">${ar(q.t)}</div>
+ <div class="opts">${q.o.map((t,k)=>`<button class="opt" data-k="${k}"><span class="n">${L[k]}</span><span>${ar(t)}</span></button>`).join('')}</div>
+ <div class="exp" id="exp"><b>التوضيح:</b> ${ar(q.e)}</div>
  <div class="row"><button class="btn l" id="home">الرئيسية</button><button class="btn g" id="next" disabled>${i==list.length-1?'النتيجة':'التالي ◀'}</button></div>`;
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
  document.getElementById('next').onclick=next;document.getElementById('home').onclick=home;
@@ -250,8 +251,8 @@ function end(){
  const p=Math.round(score/list.length*100);
  const msg=p>=90?'ممتاز، بارك الله فيكم':p>=75?'جيد جدًا':p>=50?'جيد، راجعوا الأسئلة الخاطئة':'يحتاج إلى مراجعة الدروس';
  app.innerHTML=`<div class="center"><div class="bar"><i style="width:100%"></i></div><div class="sub">النتيجة النهائية</div>
- <div class="score" dir="ltr">${score} / ${list.length}</div><h1>${p}% · ${msg}</h1></div>
- ${wrong.length?`<div class="rev"><h3>أسئلة تحتاج إلى مراجعة (${wrong.length})</h3><ol>${wrong.map(q=>`<li>${q.t}<br><span class="a">الصواب: ${q.o[q.a]}</span></li>`).join('')}</ol></div>`:''}
+ <div class="score">${ar(score)} من ${ar(list.length)}</div><h1>${ar(p)}٪ · ${msg}</h1></div>
+ ${wrong.length?`<div class="rev"><h3>أسئلة تحتاج إلى مراجعة (${ar(wrong.length)})</h3><ol>${wrong.map(q=>`<li>${ar(q.t)}<br><span class="a">الصواب: ${ar(q.o[q.a])}</span></li>`).join('')}</ol></div>`:''}
  <div class="row" style="justify-content:center"><button class="btn g" id="again">اختبار جديد</button></div>`;
  document.getElementById('again').onclick=home;
 }
