@@ -4,6 +4,11 @@
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f1e8;color:#1b2433;padding:16px;line-height:1.7}
 .wrap{max-width:640px;margin:0 auto}.head{background:#1b2433;border-radius:18px 18px 0 0;text-align:center;padding:22px 16px 16px;border:2px solid #c9a24b;border-bottom:0}.head img{height:64px}.head h1{color:#e6c878;font-size:18px;margin-top:8px}.head p{color:#c9cede;font-size:13px}
 .sum{background:#fffdf8;border:2px solid #c9a24b;border-radius:0 0 18px 18px;padding:18px;text-align:center;margin-bottom:16px}.sum b{color:#143a66;font-size:20px;display:block}.sum span{color:#7a8497;font-size:14px}
+.res{display:flex;gap:10px;background:#fffdf8;border:2px solid #c9a24b;border-radius:16px;padding:14px;margin:0 0 16px;text-align:center}
+.res div{flex:1;border-radius:10px;padding:10px 4px;background:#f4f1e8}
+.res span{display:block;color:#7a8497;font-size:12px;font-weight:700;margin-bottom:4px}
+.res b{display:block;color:#143a66;font-size:19px}
+.res .grade{background:#143a66}.res .grade span{color:#c9cede}.res .grade b{color:#e6c878}
 .q{background:#fffdf8;border:1px solid #e2dccb;border-radius:14px;padding:16px;margin-bottom:12px}.q h3{font-size:16px;color:#143a66;margin-bottom:10px}.q .qn{display:block;color:#c9a24b;font-size:12px;font-weight:700;margin-bottom:4px}
 .a{border-radius:10px;padding:9px 12px;margin-top:8px;font-size:15px}.a i{display:block;font-style:normal;font-size:12px;font-weight:700;margin-bottom:2px}
 .bad{background:#fdecea;border:1px solid #e8b4ae}.bad i{color:#b3261e}.good{background:#e9f6ee;border:1px solid #a9d6b9}.good i{color:#1d7a43}.ex{background:#fff8e6;border:1px solid #e6c878}.ex i{color:#805b0d}
@@ -25,6 +30,7 @@ const ARD="٠١٢٣٤٥٦٧٨٩";const ar=s=>String(s).replace(/[0-9]/g,d=>ARD[+
 function b64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function box(c,l,t){const d=el('div','a '+c);d.appendChild(el('i','',l));d.appendChild(document.createTextNode(t));return d}
+function scoreOf(d){const t=+d.t||0,w=(d.w||[]).length;if(!t)return null;const sc=Math.max(0,t-w),pct=Math.max(0,Math.round(sc/t*100));return {t:t,sc:sc,pct:pct,grade:pct>=85?'ممتاز':pct>=75?'جيد جدًا':pct>=65?'جيد':pct>=50?'مقبول':'يحتاج إلى مراجعة'}}
 const TITLES={hadith:'علوم الحديث وتخريجه',hadith2:'علوم الحديث وتخريجه (النموذج الثاني)',fiqh:'مدخل إلى دراسة الفقه الإسلامي',tawheed:'التوحيد والإلهيات',quran:'مباحث في علوم القرآن الكريم'};
 (async()=>{
  try{
@@ -34,14 +40,20 @@ const TITLES={hadith:'علوم الحديث وتخريجه',hadith2:'علوم ا
   const d=JSON.parse(new TextDecoder().decode(u));
   if(!Array.isArray(d.w))throw 0;
   const hd=el('div','head');const im=el('img');im.src='/assets/mark2.png';im.alt='مركز ارتقاء';hd.appendChild(im);hd.appendChild(el('h1','','مراجعة أخطاء امتحان «'+(TITLES[d.k]||'')+'»'));hd.appendChild(el('p','','مركز ارتقاء للدراسات القرآنية والعربية'));app.appendChild(hd);
-  const sm=el('div','sum');sm.appendChild(el('b','',String(d.n||'')));sm.appendChild(el('span','',d.w.length?('الأسئلة التي أخطأت فيها: '+d.w.length+' من '+d.t):'لا أخطاء، أحسنت!'));app.appendChild(sm);
+  const sm=el('div','sum');sm.appendChild(el('b','',String(d.n||'')));sm.appendChild(el('span','',d.w.length?('الأسئلة التي أخطأت فيها: '+ar(d.w.length)+' من '+ar(d.t)):'لا أخطاء، أحسنت!'));app.appendChild(sm);
+  const rn=scoreOf(d);
+  if(rn){const rs=el('div','res');
+   const c1=el('div');c1.appendChild(el('span','','النتيجة'));c1.appendChild(el('b','',ar(rn.sc)+' من '+ar(rn.t)));
+   const c2=el('div');c2.appendChild(el('span','','النسبة'));c2.appendChild(el('b','',ar(rn.pct)+'٪'));
+   const c3=el('div','grade');c3.appendChild(el('span','','التقدير'));c3.appendChild(el('b','',rn.grade));
+   rs.appendChild(c1);rs.appendChild(c2);rs.appendChild(c3);app.appendChild(rs)}
   const shw=el('div','share');
   const shb=el('button','','جارٍ تجهيز الصورة...');shb.disabled=true;
   const svb=el('button','alt','حفظ الصور PNG');svb.disabled=true;svb.style.display='none';
   const shm=el('div','hint','');const th=el('div','thumbs','');
   shw.appendChild(shb);shw.appendChild(svb);shw.appendChild(shm);shw.appendChild(th);app.appendChild(shw);
   ertReviewPrepare(d,shb,svb,shm,th);
-  d.w.forEach((x,i)=>{const q=el('div','q');q.appendChild(el('small','qn','السؤال '+(i+1)));q.appendChild(el('h3','',x[0]));
+  d.w.forEach((x,i)=>{const q=el('div','q');q.appendChild(el('small','qn','السؤال '+ar(i+1)));q.appendChild(el('h3','',x[0]));
    q.appendChild(box('bad','إجابتك',x[1]||'بدون إجابة'));q.appendChild(box('good','الإجابة الصحيحة',x[2]));if(x[3])q.appendChild(box('ex','التعليل',x[3]));app.appendChild(q)});
   const f=el('div','foot','تحت إشراف الدكتور سند بهنسي');f.appendChild(el('small','','مركز ارتقاء للدراسات القرآنية والعربية'));app.appendChild(f);
  }catch(e){app.appendChild(el('div','msg','رابط المراجعة غير مكتمل. اطلب الرابط من المركز.'))}
@@ -77,6 +89,26 @@ function riPageBg(x,first,pageNo,total,d){
  x.direction='rtl';x.textAlign='center';x.fillStyle=RI.GREY;x.font='400 24px '+RI.FF;
  x.fillText('تحت إشراف الدكتور سند بهنسي — مركز ارتقاء للدراسات القرآنية والعربية',RI.W/2,RI.H-56,960);
 }
+RI.SCORE_H=170;
+function riScoreCard(x,r,top){
+ const left=RI.M,bw=RI.W-2*RI.M,h=RI.SCORE_H,cw=bw/3;
+ x.fillStyle=RI.CARD;x.strokeStyle=RI.GOLD;x.lineWidth=3;
+ x.beginPath();x.roundRect(left,top,bw,h,22);x.fill();
+ x.fillStyle=RI.NAVY2;x.beginPath();x.roundRect(left,top,cw,h,22);x.fill();
+ x.beginPath();x.roundRect(left,top,bw,h,22);x.stroke();
+ x.direction='rtl';x.textAlign='center';
+ const cells=[['النتيجة',ar(r.sc)+' من '+ar(r.t)],['النسبة',ar(r.pct)+'٪'],['التقدير',r.grade]];
+ cells.forEach((c,i)=>{
+  const cx=left+bw-(i+0.5)*cw, dark=i===2;
+  x.fillStyle=dark?'#c9cede':RI.GREY;x.font='700 24px '+RI.FF;
+  x.fillText(c[0],cx,top+54,cw-24);
+  x.fillStyle=dark?'#e6c878':RI.NAVY2;x.font='800 44px '+RI.FF;
+  x.fillText(c[1],cx,top+120,cw-24);
+ });
+ x.strokeStyle='#e2dccb';x.lineWidth=2;
+ for(let i=1;i<3;i++){const sx=left+bw-i*cw;x.beginPath();x.moveTo(sx,top+34);x.lineTo(sx,top+h-34);x.stroke()}
+ return top+h;
+}
 function riDrawBlock(x,b,top){
  const pad=24,left=RI.M,bw=RI.W-2*RI.M,qw=bw-2*pad;
  x.fillStyle=RI.CARD;x.strokeStyle='#e2dccb';x.lineWidth=2;
@@ -106,8 +138,10 @@ window.ertReviewBlobs=async function(d){
  await document.fonts.ready;
  let logo=null;try{logo=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(0);i.src=new URL('/assets/mark2.png',location.href).href})}catch(e){}
  const items=(d.w||[]).map((it,i)=>{const m=riMeasure(it,i);m.n=i+1;return m});
+ const rn=scoreOf(d);
  const pages=[];let cur=[],y=0;
- const firstTop=RI.M+430+140+30, contTop=RI.M+130+30, bottom=RI.H-110;
+ const scoreTop=RI.M+430+140+10;
+ const firstTop=rn?scoreTop+RI.SCORE_H+28:RI.M+430+140+30, contTop=RI.M+130+30, bottom=RI.H-110;
  y=firstTop;
  for(const b of items){
   if(y+b.h>bottom&&cur.length){pages.push(cur);cur=[];y=contTop}
@@ -133,6 +167,7 @@ window.ertReviewBlobs=async function(d){
    x.fillStyle=RI.GREY;x.font='400 28px '+RI.FF;
    x.fillText(items.length?('الأسئلة التي أخطأت فيها: '+ar(items.length)+' من '+ar(d.t||'')):'لا أخطاء، أحسنت!',RI.W/2,RI.M+520,900);
   }
+  if(first&&rn)riScoreCard(x,rn,scoreTop);
   let top=first?firstTop:contTop;
   if(!items.length&&first){x.fillStyle=RI.NAVY2;x.font='800 40px '+RI.FF;x.textAlign='center';x.fillText('لا أخطاء، أحسنت!',RI.W/2,top+80,900)}
   for(const b of pages[p]){riDrawBlock(x,b,top);top+=b.h+16}
